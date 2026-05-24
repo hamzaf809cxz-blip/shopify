@@ -1,0 +1,127 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {userId} (matches auth.uid)
+    // Fields:
+    //   - uid: string (required) - matches auth.uid
+    //   - email: string (required) - user's email
+    //   - displayName: string (optional) - user's name
+    //   - photoURL: string (optional) - user's photo
+    //   - createdAt: timestamp (required) - creation time
+    //
+    // Collection: orders
+    // Document ID: {orderId}
+    // Fields:
+    //   - orderId: string (required)
+    //   - userId: string (required)
+    //   - customerInfo: map (required)
+    //   - items: list (required)
+    //   - totalAmount: number (required)
+    //   - status: string (required)
+    //   - createdAt: timestamp (required)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) || request.resource.data.uid == resource.data.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidUrl(url) {
+      return url is string && (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser() {
+      let data = request.resource.data;
+      return hasRequiredFields(['uid', 'email', 'createdAt']) &&
+             hasOnlyAllowedFields(['uid', 'email', 'displayName', 'photoURL', 'createdAt']) &&
+             data.uid is string && data.uid.size() > 0 && data.uid.size() < 128 &&
+             isValidEmail(data.email) && data.email.size() < 256 &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() < 100)) &&
+             (!('photoURL' in data) || (isValidUrl(data.photoURL) && data.photoURL.size() < 2048)) &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidOrder() {
+      let data = request.resource.data;
+      return hasRequiredFields(['orderId', 'userId', 'customerInfo', 'items', 'totalAmount', 'status', 'createdAt']) &&
+             data.orderId is string && data.orderId.size() > 0 && data.orderId.size() < 100 &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() < 128 &&
+             data.customerInfo is map &&
+             data.items is list && data.items.size() > 0 && data.items.size() < 100 &&
+             data.totalAmount is number && data.totalAmount >= 0 &&
+             data.status is string && data.status in ['processing', 'shipped', 'delivered', 'cancelled'] &&
+             data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser() && uidUnchanged();
+      allow update: if isOwner(userId) && isValidUser() && uidNotModified() && areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /orders/{orderId} {
+      // Allow users to read their own orders. Allow guests to create orders.
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      // Allow anyone to create an order (guests or authenticated users)
+      allow create: if isValidOrder() && (
+        (isAuthenticated() && request.resource.data.userId == request.auth.uid) ||
+        (!isAuthenticated() && request.resource.data.userId == 'guest')
+      );
+      // Only admins or backend should update/delete orders
+      allow update, delete: if false; 
+    }
+    
+    // Default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

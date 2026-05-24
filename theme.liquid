@@ -1,0 +1,104 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0a0202">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {{ content_for_header }}
+
+    {%- style -%}
+      :root {
+        /* Auraz Brand Colors */
+        --color-background: #0a0202;
+        --color-surface: #1a0505;
+        --color-text: #fef2f2;
+        --color-text-dim: rgba(254, 242, 242, 0.7);
+        --color-primary: #dc2626;
+        --color-primary-hover: #ef4444;
+        --color-border: rgba(127, 29, 29, 0.4);
+        
+        /* Typography */
+        --font-body-family: system-ui, -apple-system, sans-serif;
+        --font-heading-family: Georgia, serif;
+      }
+
+      html {
+        box-sizing: border-box;
+        font-size: 16px;
+      }
+
+      *, *::before, *::after {
+        box-sizing: inherit;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--color-background);
+        color: var(--color-text);
+        font-family: var(--font-body-family);
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      main {
+        flex-grow: 1;
+      }
+
+      ::selection {
+        background-color: var(--color-primary);
+        color: #ffffff;
+      }
+
+      /* Basic Layout Classes for Shopify Sections */
+      .page-width {
+        max-width: 80rem; /* 1280px */
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+    {%- endstyle -%}
+  </head>
+
+  <body>
+    <!-- Shopify Announcment Bar & Header Sections -->
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    <!-- Shopify Footer Section -->
+    {% section 'footer' %}
+
+    <script>
+      window.shopUrl = '{{ request.origin }}';
+      window.routes = {
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}',
+        cart_url: '{{ routes.cart_url }}',
+        predictive_search_url: '{{ routes.predictive_search_url }}'
+      };
+    </script>
+  </body>
+</html>
