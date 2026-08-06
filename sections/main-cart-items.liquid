@@ -1,15 +1,52 @@
-<div class="cart-items" style="max-width: 800px; margin: 100px auto; padding: 20px;">
-  <h1 style="margin-bottom: 40px; font-size: 2.5rem;">Your Cart</h1>
-  <div style="background: #111; border-radius: 8px; padding: 20px;">
-    {% if cart.item_count > 0 %}
-      <!-- Cart items would go here -->
-      <p>Cart is currently functioning.</p>
-    {% else %}
-      <p style="text-align: center; color: #888; padding: 40px 0;">Your cart is empty.</p>
-      <div style="text-align: center;">
-        <a href="/collections/all" style="display: inline-block; padding: 10px 20px; background: white; color: black; text-decoration: none; border-radius: 4px; font-weight: bold;">Continue Shopping</a>
+<div class="cart-items" style="max-width: 1000px; margin: 100px auto; padding: 20px;">
+  <h1 style="margin-bottom: 40px; font-size: 2.5rem; border-bottom: 1px solid #333; padding-bottom: 20px;">Your Cart</h1>
+  <div style="background: transparent; border-radius: 8px;">
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" id="cart">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="border-bottom: 1px solid #333; text-align: left;">
+              <th style="padding: 15px 0; color: #888; font-weight: normal;">Product</th>
+              <th style="padding: 15px 0; color: #888; font-weight: normal; text-align: center;">Quantity</th>
+              <th style="padding: 15px 0; color: #888; font-weight: normal; text-align: right;">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in cart.items -%}
+              <tr style="border-bottom: 1px solid #222;">
+                <td style="padding: 20px 0; display: flex; gap: 20px; align-items: center;">
+                  {% if item.image %}
+                    <img src="{{ item.image | img_url: '150x150' }}" alt="{{ item.title | escape }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 4px;">
+                  {% endif %}
+                  <div>
+                    <a href="{{ item.url }}" style="font-weight: bold; font-size: 1.1rem; display: block; margin-bottom: 5px;">{{ item.product.title | escape }}</a>
+                    {%- unless item.product.has_only_default_variant -%}
+                      <p style="color: #888; font-size: 0.9rem; margin: 0 0 10px 0;">{{ item.variant.title }}</p>
+                    {%- endunless -%}
+                    <a href="{{ item.url_to_remove }}" style="color: #ff4444; font-size: 0.9rem; text-decoration: underline;">Remove</a>
+                  </div>
+                </td>
+                <td style="padding: 20px 0; text-align: center;">
+                  <div style="display: inline-flex; border: 1px solid #333; border-radius: 4px; align-items: center;">
+                    <a href="/cart/change?line={{ forloop.index }}&amp;quantity={{ item.quantity | minus: 1 }}" style="padding: 10px 15px; color: white;">-</a>
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="quantity" style="width: 50px; text-align: center; background: transparent; border: none; color: white; padding: 10px 0; -moz-appearance: textfield;">
+                    <a href="/cart/change?line={{ forloop.index }}&amp;quantity={{ item.quantity | plus: 1 }}" style="padding: 10px 15px; color: white;">+</a>
+                  </div>
+                </td>
+                <td style="padding: 20px 0; text-align: right; font-weight: bold;">
+                  {{ item.final_line_price | money }}
+                </td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </form>
+    {%- else -%}
+      <div style="text-align: center; padding: 60px 0;">
+        <p style="font-size: 1.2rem; color: #888; margin-bottom: 30px;">Your cart is currently empty.</p>
+        <a href="/collections/all" style="display: inline-block; padding: 15px 30px; background: white; color: black; text-decoration: none; border-radius: 4px; font-weight: bold; transition: transform 0.2s;">Continue Shopping</a>
       </div>
-    {% endif %}
+    {%- endif -%}
   </div>
 </div>
 {% schema %}

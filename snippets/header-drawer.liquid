@@ -1,3 +1,20 @@
-<div class="header-drawer" style="display: none;">
-  <!-- Mobile menu drawer -->
+<div id="HeaderDrawer" style="display: none; position: fixed; left: 0; top: 0; bottom: 0; width: 300px; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 5px 0 30px rgba(0,0,0,0.8); transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); flex-direction: column;">
+  <div style="display: flex; justify-content: flex-end; padding: 20px;">
+    <button onclick="document.getElementById('HeaderDrawer').style.transform = 'translateX(-100%)'; setTimeout(() => document.getElementById('HeaderDrawer').style.display = 'none', 300);" style="background: none; border: none; color: white; cursor: pointer; padding: 5px;">
+      {% render 'icon-close' %}
+    </button>
+  </div>
+  <nav style="padding: 0 30px;">
+    <ul style="list-style: none; padding: 0; margin: 0;">
+      <li style="margin-bottom: 20px;"><a href="/" style="font-size: 1.5rem; font-weight: bold; transition: color 0.2s;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='white'">Home</a></li>
+      <li style="margin-bottom: 20px;"><a href="/collections/all" style="font-size: 1.5rem; font-weight: bold; transition: color 0.2s;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='white'">Shop All</a></li>
+      {%- if shop.customer_accounts_enabled -%}
+        <li style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #333;">
+          <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" style="font-size: 1.2rem; color: #aaa;">
+            {%- if customer -%}Account{%- else -%}Log in{%- endif -%}
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </nav>
 </div>

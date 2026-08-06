@@ -9,24 +9,19 @@
 
     <title>{{ page_title }} - AURAZ</title>
 
-    <style>
-      :root {
-        --color-base-text: 255, 255, 255;
-        --color-base-background: 0, 0, 0;
-      }
-      body {
-        margin: 0;
-        font-family: system-ui, -apple-system, sans-serif;
-        background-color: rgb(var(--color-base-background));
-        color: rgb(var(--color-base-text));
-      }
-    </style>
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
 
     {{ content_for_header }}
   </head>
   <body>
     {% section 'announcement-bar' %}
     {% section 'header' %}
+
+    {% render 'header-search' %}
+    {% render 'header-drawer' %}
+    {% render 'cart-drawer' %}
+
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>

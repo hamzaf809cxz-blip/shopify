@@ -1,3 +1,14 @@
-<div class="header-search">
-  <!-- Header search implementation -->
+<div id="HeaderSearch" style="display: none; position: fixed; top: 0; left: 0; right: 0; background: rgba(0,0,0,0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 30px; border-bottom: 1px solid #333; opacity: 0; transition: opacity 0.3s ease;">
+  <div style="max-width: 800px; margin: 0 auto; display: flex; align-items: center; gap: 20px;">
+    <form action="{{ routes.search_url }}" method="get" role="search" style="flex: 1; display: flex; align-items: center;">
+      <button type="submit" style="background: none; border: none; color: #aaa; cursor: pointer; padding: 10px;">
+        {% render 'icon-search' %}
+      </button>
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search our premium collection..." style="flex: 1; background: transparent; border: none; border-bottom: 2px solid #555; color: white; font-size: 1.5rem; padding: 10px 0; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='white'" onblur="this.style.borderColor='#555'">
+      <input type="hidden" name="options[prefix]" value="last">
+    </form>
+    <button onclick="let hs = document.getElementById('HeaderSearch'); hs.style.opacity = '0'; setTimeout(() => hs.style.display = 'none', 300);" style="background: none; border: none; color: white; cursor: pointer; padding: 10px;">
+      {% render 'icon-close' %}
+    </button>
+  </div>
 </div>

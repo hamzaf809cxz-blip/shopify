@@ -1,9 +1,46 @@
-<div class="cart-drawer" style="display: none; position: fixed; right: 0; top: 0; bottom: 0; width: 400px; background: #111; z-index: 1000; padding: 20px; box-shadow: -5px 0 15px rgba(0,0,0,0.5);">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 20px;">
-    <h2>Your Cart</h2>
-    <button style="background: none; border: none; color: white; cursor: pointer;">
+<div id="CartDrawer" class="cart-drawer" style="display: none; position: fixed; right: 0; top: 0; bottom: 0; width: 400px; max-width: 100vw; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: -5px 0 30px rgba(0,0,0,0.8); transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid #333;">
+    <h2 style="margin: 0; font-size: 1.5rem;">Your Cart</h2>
+    <button onclick="document.getElementById('CartDrawer').style.transform = 'translateX(100%)'" style="background: none; border: none; color: white; cursor: pointer; padding: 5px;">
       {% render 'icon-close' %}
     </button>
   </div>
-  <!-- Cart items will go here -->
+
+  <div class="cart-drawer__items" style="flex: 1; overflow-y: auto; padding: 20px;">
+    {%- if cart.item_count > 0 -%}
+      {%- for item in cart.items -%}
+        <div style="display: flex; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #222;">
+          {% if item.image %}
+            <img src="{{ item.image | img_url: '100x100' }}" alt="{{ item.title | escape }}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;">
+          {% endif %}
+          <div style="flex: 1;">
+            <a href="{{ item.url }}" style="font-weight: bold; display: block; margin-bottom: 5px;">{{ item.product.title }}</a>
+            <p style="color: #888; font-size: 0.9rem; margin: 0 0 10px 0;">{{ item.final_price | money }}</p>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="color: #aaa; font-size: 0.9rem;">Qty: {{ item.quantity }}</span>
+              <a href="{{ item.url_to_remove }}" style="color: #ff4444; font-size: 0.8rem; text-decoration: underline;">Remove</a>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <div style="text-align: center; color: #888; margin-top: 50px;">
+        <p>Your cart is empty.</p>
+        <button onclick="document.getElementById('CartDrawer').style.transform = 'translateX(100%)'" style="margin-top: 20px; padding: 10px 20px; background: white; color: black; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">Continue Shopping</button>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if cart.item_count > 0 -%}
+    <div style="padding: 20px; border-top: 1px solid #333; background: #000;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 1.2rem; font-weight: bold;">
+        <span>Subtotal</span>
+        <span>{{ cart.total_price | money }}</span>
+      </div>
+      <p style="color: #888; font-size: 0.9rem; text-align: center; margin-bottom: 20px;">Taxes and shipping calculated at checkout</p>
+      <form action="{{ routes.cart_url }}" method="post" id="cart-drawer-form">
+        <button type="submit" name="checkout" style="width: 100%; padding: 15px; background: white; color: black; border: none; border-radius: 4px; font-weight: bold; font-size: 1.1rem; cursor: pointer;">Checkout</button>
+      </form>
+    </div>
+  {%- endif -%}
 </div>
