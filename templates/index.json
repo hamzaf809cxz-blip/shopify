@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "banner": {
+      "type": "image-banner"
+    },
+    "featured_collection": {
+      "type": "featured-collection"
+    },
+    "rich_text": {
+      "type": "rich-text"
+    }
+  },
+  "order": [
+    "banner",
+    "rich_text",
+    "featured_collection"
+  ]
+}

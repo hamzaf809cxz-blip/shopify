@@ -1,0 +1,205 @@
+
+/* AURAZ Premium Animated Theme CSS */
+:root {
+  --color-primary: #111;
+  --color-secondary: #f4f4f4;
+  --color-accent: #d4af37; /* Premium Gold */
+  --font-body: 'Helvetica Neue', sans-serif;
+  --font-heading: 'Georgia', serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+a:hover {
+  color: #fff;
+}
+
+.button {
+  background: transparent;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  padding: 12px 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: inline-block;
+}
+
+.button:hover {
+  background: var(--color-accent);
+  color: var(--color-primary);
+}
+
+/* Animations with Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGold {
+  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+.animate-fade-in { animation: fadeIn 1s ease-out forwards; }
+.animate-fade-in-up { animation: fadeInUp 1s ease-out forwards; }
+.animate-fade-in-down { animation: fadeInDown 1s ease-out forwards; }
+.animate-slide-in { animation: slideIn 1s ease-out forwards; }
+.animate-zoom-in { animation: zoomIn 1.2s ease-out forwards; }
+.animate-pulse { animation: pulseGold 2s infinite; }
+.animate-pulse-hover:hover { animation: pulseGold 1s infinite; }
+
+/* Header */
+.auraz-header {
+  background: rgba(17, 17, 17, 0.9);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 20px 0;
+  border-bottom: 1px solid #333;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.auraz-logo a {
+  font-size: 2rem;
+  color: var(--color-accent);
+  letter-spacing: 4px;
+}
+
+.auraz-nav a {
+  margin: 0 15px;
+  color: var(--color-secondary);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.auraz-nav a:hover {
+  color: var(--color-accent);
+}
+
+.header-actions button, .header-actions a {
+  background: none;
+  border: none;
+  color: var(--color-secondary);
+  cursor: pointer;
+  margin-left: 20px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.header-actions button:hover, .header-actions a:hover {
+  color: var(--color-accent);
+}
+
+/* Banner */
+.image-banner {
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(45deg, #111, #2a2a2a);
+  border-bottom: 1px solid #333;
+}
+
+.auraz-title {
+  font-size: 5rem;
+  color: var(--color-accent);
+  margin-bottom: 0;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.card-product img, .card-collection img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  transition: transform 0.5s ease;
+}
+
+.product-card-hover:hover img {
+  transform: scale(1.05);
+}
+
+.card-product h3 {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  color: var(--color-secondary);
+}
+
+.price {
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+/* Footer */
+.auraz-footer {
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 1px solid #333;
+  margin-top: 50px;
+}
+
+/* Utilities */
+.hidden { display: none; }

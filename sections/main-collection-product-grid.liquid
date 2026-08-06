@@ -1,0 +1,19 @@
+
+<div class="collection-grid animate-fade-in">
+  {% paginate collection.products by 12 %}
+    <div class="grid">
+      {% for product in collection.products %}
+        <div class="grid-item">
+          {% render 'card-product', product: product %}
+        </div>
+      {% endfor %}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  {% endpaginate %}
+</div>
+{% schema %}
+{
+  "name": "Product Grid",
+  "settings": []
+}
+{% endschema %}

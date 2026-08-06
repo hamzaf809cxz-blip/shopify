@@ -1,0 +1,17 @@
+
+<div class="list-collections animate-fade-in">
+  <h1>Collections</h1>
+  <div class="grid">
+    {% for collection in collections %}
+      <div class="grid-item">
+        {% render 'card-collection', collection: collection %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Collections List",
+  "settings": []
+}
+{% endschema %}

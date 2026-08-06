@@ -1,0 +1,27 @@
+
+<div class="cart-items animate-fade-in">
+  <h1>Your Cart</h1>
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post" id="cart">
+      {% for item in cart.items %}
+        <div class="cart-item">
+          <div class="cart-item-image">
+            <img src="{{ item.image | image_url: width: 150 }}" alt="{{ item.title | escape }}">
+          </div>
+          <div class="cart-item-details">
+            <a href="{{ item.url }}">{{ item.product.title }}</a>
+            <p>{{ item.price | money }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </form>
+  {% else %}
+    <p>Your cart is empty.</p>
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "Cart Items",
+  "settings": []
+}
+{% endschema %}

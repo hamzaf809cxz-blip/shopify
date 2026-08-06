@@ -1,0 +1,25 @@
+
+<div class="search-content animate-fade-in">
+  <h1>Search Results</h1>
+  {% if search.performed %}
+    <div class="grid">
+      {% for item in search.results %}
+        <div class="grid-item">
+          {% if item.object_type == 'product' %}
+            {% render 'card-product', product: item %}
+          {% else %}
+            <a href="{{ item.url }}">{{ item.title }}</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Search for something amazing.</p>
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": []
+}
+{% endschema %}
