@@ -1,0 +1,38 @@
+<div class="image-banner animated-banner" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #000000, #1a1a1a); position: relative; overflow: hidden;">
+  <div class="hero-content" style="text-align: center; z-index: 2;">
+    <h1 style="font-size: 5rem; margin-bottom: 1rem; background: linear-gradient(to right, #fff, #888); -webkit-background-clip: text; color: transparent; animation: glow 2s ease-in-out infinite alternate;">AURAZ</h1>
+    <p style="font-size: 1.5rem; color: #ccc; animation: fadeUp 1s ease-out 0.5s both;">Premium & Animated</p>
+  </div>
+
+  <style>
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+      to { text-shadow: 0 0 20px rgba(255,255,255,0.6), 0 0 30px rgba(255,255,255,0.4); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animated-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at center, transparent 0%, #000 100%);
+      z-index: 1;
+    }
+  </style>
+</div>
+
+{% schema %}
+{
+  "name": "Image Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Image Banner"
+    }
+  ]
+}
+{% endschema %}

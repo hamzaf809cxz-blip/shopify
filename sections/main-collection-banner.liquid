@@ -1,0 +1,13 @@
+<div class="collection-banner" style="background: linear-gradient(to bottom, #1a1a1a, #000); padding: 100px 20px 50px; text-align: center;">
+  <h1 style="font-size: 3.5rem; margin-bottom: 20px;">{{ collection.title }}</h1>
+  {% if collection.description != blank %}
+    <div style="max-width: 600px; margin: 0 auto; color: #888; font-size: 1.2rem; line-height: 1.6;">
+      {{ collection.description }}
+    </div>
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "Collection Banner"
+}
+{% endschema %}

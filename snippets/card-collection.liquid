@@ -1,0 +1,8 @@
+<div class="collection-card" style="background: #111; border-radius: 8px; overflow: hidden; text-align: center; transition: transform 0.3s ease;">
+  <div style="aspect-ratio: 16/9; background: #222; margin-bottom: 20px;">
+    {% if collection.image %}
+      <img src="{{ collection.image | img_url: 'medium' }}" alt="{{ collection.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+    {% endif %}
+  </div>
+  <h2 style="padding: 0 20px 20px;">{{ collection.title }}</h2>
+</div>

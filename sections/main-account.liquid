@@ -1,0 +1,28 @@
+<div class="account-page" style="max-width: 1200px; margin: 100px auto; padding: 20px;">
+  <h1 style="margin-bottom: 40px; font-size: 3rem;">My Account</h1>
+  <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;">
+    <div>
+      <h2 style="margin-bottom: 20px;">Order History</h2>
+      <div style="background: #111; padding: 20px; border-radius: 8px;">
+        {% if customer.orders.size > 0 %}
+          <p>You have orders.</p>
+        {% else %}
+          <p style="color: #888;">You haven't placed any orders yet.</p>
+        {% endif %}
+      </div>
+    </div>
+    <div>
+      <h2 style="margin-bottom: 20px;">Account Details</h2>
+      <div style="background: #111; padding: 20px; border-radius: 8px;">
+        <p style="margin-bottom: 10px; font-weight: bold;">{{ customer.name }}</p>
+        <p style="color: #888; margin-bottom: 20px;">{{ customer.email }}</p>
+        <a href="/account/addresses" style="color: white; text-decoration: underline;">View Addresses ({{ customer.addresses_count }})</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Account"
+}
+{% endschema %}

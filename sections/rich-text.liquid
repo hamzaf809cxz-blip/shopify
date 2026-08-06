@@ -1,0 +1,28 @@
+<div class="rich-text" style="max-width: 800px; margin: 100px auto; padding: 20px; text-align: center;">
+  <h2 style="font-size: 2.5rem; margin-bottom: 20px;">{{ section.settings.heading | default: 'Rich Text Heading' }}</h2>
+  <div style="font-size: 1.2rem; color: #aaa; line-height: 1.6;">
+    {{ section.settings.text | default: '<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>' }}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Rich Text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich Text"
+    }
+  ]
+}
+{% endschema %}

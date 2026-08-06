@@ -1,0 +1,18 @@
+<div class="order-page" style="max-width: 1000px; margin: 100px auto; padding: 20px;">
+  <div style="margin-bottom: 40px;">
+    <a href="/account" style="color: #aaa; text-decoration: none;">&larr; Back to Account</a>
+  </div>
+  <h1 style="font-size: 3rem; margin-bottom: 20px;">Order {{ order.name }}</h1>
+  <p style="color: #888; margin-bottom: 40px;">Placed on {{ order.created_at | time_tag: format: 'date_at_time' }}</p>
+
+  <div style="background: #111; padding: 30px; border-radius: 8px; margin-bottom: 40px;">
+    <h2 style="margin-bottom: 20px;">Order Details</h2>
+    <!-- Order items would go here -->
+    <p>Order functionality.</p>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Order"
+}
+{% endschema %}

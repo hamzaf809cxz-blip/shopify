@@ -1,0 +1,35 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    <title>{{ page_title }} - AURAZ</title>
+
+    <style>
+      :root {
+        --color-base-text: 255, 255, 255;
+        --color-base-background: 0, 0, 0;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background-color: rgb(var(--color-base-background));
+        color: rgb(var(--color-base-text));
+      }
+    </style>
+
+    {{ content_for_header }}
+  </head>
+  <body>
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% section 'footer' %}
+  </body>
+</html>

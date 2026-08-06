@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "items": {
+      "type": "main-cart-items",
+      "settings": {}
+    },
+    "footer": {
+      "type": "main-cart-footer",
+      "settings": {}
+    }
+  },
+  "order": ["items", "footer"]
+}
