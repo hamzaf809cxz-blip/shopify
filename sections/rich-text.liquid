@@ -1,0 +1,29 @@
+
+<div class="rich-text animate-fade-in-up">
+  <h2>{{ section.settings.heading }}</h2>
+  <div class="text-content">{{ section.settings.text }}</div>
+</div>
+{% schema %}
+{
+  "name": "Rich Text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Talk about your brand"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Share information about your brand with your customers.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich Text"
+    }
+  ]
+}
+{% endschema %}

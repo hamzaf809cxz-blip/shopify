@@ -1,0 +1,8 @@
+
+<div class="card-product product-card-hover">
+  <a href="{{ product.url }}">
+    <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title | escape }}" loading="lazy">
+    <h3>{{ product.title }}</h3>
+    <p>{% render 'price', product: product %}</p>
+  </a>
+</div>

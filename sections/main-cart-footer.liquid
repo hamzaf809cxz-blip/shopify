@@ -1,0 +1,13 @@
+
+<div class="cart-footer animate-slide-in">
+  <div class="cart-subtotal">
+    <p>Subtotal: {{ cart.total_price | money }}</p>
+    <button type="submit" form="cart" class="button checkout-btn">Checkout</button>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Cart Footer",
+  "settings": []
+}
+{% endschema %}

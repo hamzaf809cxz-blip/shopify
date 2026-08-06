@@ -1,0 +1,19 @@
+
+<div class="product-page animate-fade-in">
+  <div class="product-media">
+    {% render 'product-media-gallery' %}
+  </div>
+  <div class="product-info">
+    <h1 class="product-title">{{ product.title }}</h1>
+    <div class="product-price">{% render 'price', product: product %}</div>
+    <div class="product-description">{{ product.description }}</div>
+    {% render 'product-variant-picker' %}
+    {% render 'buy-buttons' %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Product Information",
+  "settings": []
+}
+{% endschema %}

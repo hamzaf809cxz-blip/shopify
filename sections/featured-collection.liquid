@@ -1,0 +1,35 @@
+
+<div class="featured-collection animate-fade-in-up">
+  <h2>{{ section.settings.title }}</h2>
+  <div class="grid">
+    {% assign collection = collections[section.settings.collection] %}
+    {% for product in collection.products limit: 4 %}
+      <div class="grid-item">
+        {% render 'card-product', product: product %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured Collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

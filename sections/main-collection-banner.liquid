@@ -1,0 +1,13 @@
+
+<div class="collection-banner animate-slide-in">
+  <h1>{{ collection.title }}</h1>
+  {% if collection.description != blank %}
+    <p>{{ collection.description }}</p>
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "Collection Banner",
+  "settings": []
+}
+{% endschema %}

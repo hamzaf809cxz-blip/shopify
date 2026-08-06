@@ -1,0 +1,13 @@
+
+<div class="variant-picker">
+  {% for option in product.options_with_values %}
+    <div class="option">
+      <label>{{ option.name }}</label>
+      <select>
+        {% for value in option.values %}
+          <option value="{{ value | escape }}">{{ value }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  {% endfor %}
+</div>

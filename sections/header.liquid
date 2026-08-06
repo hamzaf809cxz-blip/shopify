@@ -1,0 +1,24 @@
+
+<header class="auraz-header animate-fade-in-down">
+  <div class="header-content">
+    <h1 class="auraz-logo"><a href="/">{{ shop.name }}</a></h1>
+    <nav class="auraz-nav">
+      {% for link in linklists.main-menu.links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+    <div class="header-actions">
+      <button aria-label="Search" class="search-toggle">{% render 'icon-search' %}</button>
+      <a href="/cart" class="cart-link" aria-label="Cart">
+        {% render 'icon-cart' %}
+        <span class="cart-count">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

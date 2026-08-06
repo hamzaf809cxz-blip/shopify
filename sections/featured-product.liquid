@@ -1,0 +1,25 @@
+
+<div class="featured-product animate-fade-in">
+  {% assign product = all_products[section.settings.product] %}
+  <h2>{{ product.title }}</h2>
+  <div class="product-media">
+    <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}">
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Featured Product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Product"
+    }
+  ]
+}
+{% endschema %}
