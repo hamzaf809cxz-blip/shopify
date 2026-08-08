@@ -24,6 +24,7 @@
 
     {{ content_for_header }}
 
+    {{ 'index.css' | asset_url | stylesheet_tag }}
     {%- style -%}
       :root {
         /* Auraz Brand Colors */
@@ -79,16 +80,13 @@
   </head>
 
   <body>
-    <!-- Shopify Announcment Bar & Header Sections -->
-    {% section 'announcement-bar' %}
-    {% section 'header' %}
+    <div id="root">
+      <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+        {{ content_for_layout }}
+      </main>
+    </div>
 
-    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
-      {{ content_for_layout }}
-    </main>
-
-    <!-- Shopify Footer Section -->
-    {% section 'footer' %}
+    {{ 'index.js' | asset_url | script_tag }}
 
     <script>
       window.shopUrl = '{{ request.origin }}';
