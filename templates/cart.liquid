@@ -1,0 +1,49 @@
+<div class="cart-page page-width" style="padding: 40px 0;">
+  <h1 style="font-family: var(--font-heading-family); text-align: center; margin-bottom: 40px;">Your Cart</h1>
+  {% if cart.item_count > 0 %}
+    <form action="/cart" method="post" novalidate class="cart">
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+        <thead style="border-bottom: 1px solid var(--color-border);">
+          <tr>
+            <th style="text-align: left; padding: 15px 0;">Product</th>
+            <th style="text-align: center; padding: 15px 0;">Price</th>
+            <th style="text-align: center; padding: 15px 0;">Quantity</th>
+            <th style="text-align: right; padding: 15px 0;">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart.items %}
+            <tr style="border-bottom: 1px solid rgba(127, 29, 29, 0.2);">
+              <td style="padding: 15px 0;">
+                <a href="{{ item.url }}" style="display: flex; align-items: center; gap: 15px; text-decoration: none; color: inherit;">
+                  <img src="{{ item | img_url: 'small' }}" alt="{{ item.title | escape }}" style="border-radius: 4px;">
+                  <span>{{ item.product.title }}</span>
+                </a>
+              </td>
+              <td style="text-align: center;">{{ item.price | money }}</td>
+              <td style="text-align: center;">
+                <input type="number" name="updates[]" id="updates_{{ item.key }}" value="{{ item.quantity }}" min="0" style="width: 60px; text-align: center; padding: 5px; background: transparent; border: 1px solid var(--color-border); color: white;">
+              </td>
+              <td style="text-align: right;">{{ item.line_price | money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="cart-footer" style="display: flex; justify-content: flex-end; align-items: flex-end; flex-direction: column;">
+        <div style="font-size: 1.2em; margin-bottom: 20px;">
+          Subtotal: <span style="font-weight: bold; color: var(--color-primary);">{{ cart.total_price | money }}</span>
+        </div>
+        <div style="display: flex; gap: 15px;">
+          <button type="submit" name="update" style="background-color: transparent; color: var(--color-text); border: 1px solid var(--color-border); padding: 10px 20px; border-radius: 4px; cursor: pointer;">Update Cart</button>
+          <button type="submit" name="checkout" style="background-color: var(--color-primary); color: white; padding: 10px 30px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Checkout</button>
+        </div>
+      </div>
+    </form>
+  {% else %}
+    <div style="text-align: center; padding: 40px; background-color: var(--color-surface); border-radius: 8px;">
+      <p style="font-size: 1.2em; color: var(--color-text-dim); margin-bottom: 20px;">Your cart is currently empty.</p>
+      <a href="/collections/all" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">Continue Shopping</a>
+    </div>
+  {% endif %}
+</div>

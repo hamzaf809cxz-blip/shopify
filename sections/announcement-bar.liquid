@@ -1,0 +1,16 @@
+<div class="announcement-bar" style="background-color: var(--color-primary); color: white; text-align: center; padding: 10px; font-size: 0.9em; font-weight: bold;">
+  <p>{{ section.settings.text }}</p>
+</div>
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement Text",
+      "default": "CASH ON DELIVERY ALL PK | 3 DAYS REPLACEMENT WARRANTY"
+    }
+  ]
+}
+{% endschema %}

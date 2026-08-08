@@ -1,0 +1,20 @@
+<div class="product-page page-width" style="padding: 40px 0; display: flex; flex-wrap: wrap; gap: 40px;">
+  <div class="product-images" style="flex: 1; min-width: 300px;">
+    <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title | escape }}" style="width: 100%; border-radius: 8px; border: 1px solid var(--color-border);">
+  </div>
+  <div class="product-info" style="flex: 1; min-width: 300px;">
+    <h1 style="font-family: var(--font-heading-family); margin-bottom: 15px;">{{ product.title }}</h1>
+    <div class="product-price" style="font-size: 1.5em; color: var(--color-primary); margin-bottom: 20px;">
+      {{ product.price | money }}
+    </div>
+    <div class="product-description" style="color: var(--color-text-dim); margin-bottom: 30px; line-height: 1.6;">
+      {{ product.description }}
+    </div>
+    <form action="/cart/add" method="post" enctype="multipart/form-data" id="AddToCartForm">
+      <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+      <button type="submit" style="background-color: var(--color-primary); color: white; padding: 15px 30px; border: none; border-radius: 4px; font-size: 1.1em; cursor: pointer; width: 100%; transition: background-color 0.3s ease;">
+        Add to cart
+      </button>
+    </form>
+  </div>
+</div>
