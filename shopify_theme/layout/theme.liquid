@@ -86,7 +86,7 @@
       </main>
     </div>
 
-    {{ 'index.js' | asset_url | script_tag }}
+    <script src="{{ 'index.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 
     <script>
       window.shopUrl = '{{ request.origin }}';

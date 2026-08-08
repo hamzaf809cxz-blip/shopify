@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+shopify_theme.zip
+shopify_theme/assets/*.js
+shopify_theme/assets/*.css
