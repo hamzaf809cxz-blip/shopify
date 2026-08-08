@@ -11,24 +11,37 @@ import Checkout from './pages/Checkout';
 import OrderConfirmation from './pages/OrderConfirmation';
 import { AuthProvider } from './contexts/AuthContext';
 import { CartProvider } from './contexts/CartContext';
+import { AnimatePresence } from 'motion/react';
+import PageTransition from './components/PageTransition';
+import { useLocation } from 'react-router-dom';
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location}>
+        <Route path="/" element={<PageTransition key={location.pathname}><Home /></PageTransition>} />
+        <Route path="/collection" element={<PageTransition key={location.pathname}><Collection /></PageTransition>} />
+        <Route path="/about" element={<PageTransition key={location.pathname}><About /></PageTransition>} />
+        <Route path="/contact" element={<PageTransition key={location.pathname}><Contact /></PageTransition>} />
+        <Route path="/cart" element={<PageTransition key={location.pathname}><Cart /></PageTransition>} />
+        <Route path="/checkout" element={<PageTransition key={location.pathname}><Checkout /></PageTransition>} />
+        <Route path="/order-confirmation" element={<PageTransition key={location.pathname}><OrderConfirmation /></PageTransition>} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
 
 export default function App() {
   return (
     <AuthProvider>
       <CartProvider>
         <Router>
-          <div className="min-h-screen bg-[#0a0202] text-red-50 font-sans selection:bg-red-600 selection:text-white flex flex-col">
+          <div className="min-h-screen bg-[#0a0202] text-red-50 font-sans selection:bg-red-600 selection:text-white flex flex-col overflow-x-hidden">
             <Navbar />
-            <div className="flex-grow">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/collection" element={<Collection />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/cart" element={<Cart />} />
-                <Route path="/checkout" element={<Checkout />} />
-                <Route path="/order-confirmation" element={<OrderConfirmation />} />
-              </Routes>
+            <div className="flex-grow flex flex-col">
+              <AnimatedRoutes />
             </div>
             <Footer />
           </div>

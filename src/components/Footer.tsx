@@ -2,11 +2,23 @@ import React from 'react';
 import { Instagram, Twitter, Facebook } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+import { motion, useScroll, useTransform } from 'motion/react';
+import { useRef } from 'react';
+
 export default function Footer() {
+  const containerRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end end"]
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [100, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0, 0, 1]);
+
   return (
-    <footer className="bg-[#050101] text-red-200/70 py-16 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+    <footer ref={containerRef} className="bg-[#050101] text-red-200/70 pt-24 pb-8 mt-auto overflow-hidden relative border-t border-red-950/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 mb-20">
           <div className="col-span-2 md:col-span-1">
             <Link to="/" className="font-serif text-2xl font-bold text-white tracking-tighter block mb-6">AURAZ</Link>
             <p className="text-sm mb-6 max-w-xs">Premium clothing pieces designed for the modern minimalist.</p>
@@ -53,6 +65,15 @@ export default function Footer() {
           </div>
         </div>
         
+        <motion.div
+          style={{ y, opacity }}
+          className="flex justify-center items-center py-12 pointer-events-none select-none"
+        >
+          <h2 className="text-[15vw] md:text-[12vw] font-serif font-bold text-white/[0.03] leading-none tracking-tighter whitespace-nowrap">
+            AURAZ
+          </h2>
+        </motion.div>
+
         <div className="border-t border-red-950/50 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
           <p>&copy; {new Date().getFullYear()} Auraz. All rights reserved.</p>
           <div className="flex space-x-4 mt-4 md:mt-0">

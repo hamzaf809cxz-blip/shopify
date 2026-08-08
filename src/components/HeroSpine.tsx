@@ -12,7 +12,7 @@ const items = [
   "https://images.unsplash.com/photo-1588099768531-a72d4a198538?q=80&w=400&auto=format&fit=crop",
 ];
 
-function SpineItem({ src, index, total }: { src: string, index: number, total: number }) {
+function SpineItem({ src, index, total }: { src: string, index: number, total: number, key?: React.Key }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useAnimationFrame((t) => {

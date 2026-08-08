@@ -1,9 +1,11 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Droplets, Leaf, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Droplets, Leaf, ShieldCheck, ArrowRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import HeroSpine from '../components/HeroSpine';
 import ParticleWaves from '../components/ParticleWaves';
+import Marquee from '../components/Marquee';
+import MagneticButton from '../components/MagneticButton';
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -55,13 +57,18 @@ export default function Home() {
                   Experience the perfect balance of minimalist design and maximum performance. Auraz keeps your style perfectly elevated all day in a form factor that moves with you.
                 </motion.p>
                 <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 relative z-10">
-                  <Link to="/collection" className="bg-white/90 backdrop-blur-md text-red-950 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-white transition-all flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]">
-                    Explore
-                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                  <Link to="/about" className="bg-red-950/30 backdrop-blur-md border border-red-500/20 text-red-100 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-red-900/40 transition-colors flex items-center justify-center">
-                    Our Story
-                  </Link>
+                  <MagneticButton>
+                    <Link to="/collection" className="bg-white/90 backdrop-blur-md text-red-950 px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-white transition-all flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+                      Explore Collection
+                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </MagneticButton>
+                  <MagneticButton strength={20}>
+                    <Link to="/about" className="bg-red-950/30 backdrop-blur-md border border-red-500/20 text-red-100 px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-red-900/40 transition-colors flex items-center justify-center gap-2 group">
+                      <Play size={14} className="fill-red-100 group-hover:scale-110 transition-transform" />
+                      Our Story
+                    </Link>
+                  </MagneticButton>
                 </motion.div>
               </div>
             </motion.div>
@@ -78,8 +85,93 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Dynamic Marquee Section */}
+      <section className="py-12 bg-red-600 overflow-hidden relative rotate-1 scale-110 shadow-2xl z-20">
+        <Marquee speed={30} className="text-white">
+          <div className="flex items-center gap-8 mx-4">
+            <span className="text-4xl font-serif italic font-bold">REDEFINE APPAREL</span>
+            <span className="w-4 h-4 bg-black rounded-full"></span>
+            <span className="text-4xl font-serif italic font-bold">MINIMALIST AESTHETIC</span>
+            <span className="w-4 h-4 bg-black rounded-full"></span>
+            <span className="text-4xl font-serif italic font-bold">ENGINEERED FOR LIFE</span>
+            <span className="w-4 h-4 bg-black rounded-full"></span>
+            <span className="text-4xl font-serif italic font-bold">ZERO COMPROMISE</span>
+            <span className="w-4 h-4 bg-black rounded-full"></span>
+          </div>
+        </Marquee>
+      </section>
+
+      {/* Lookbook Gallery / Asymmetric Grid */}
+      <section className="py-32 bg-[#0a0202] relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeUp}
+            className="mb-16 md:mb-24 flex flex-col md:flex-row justify-between items-end gap-8"
+          >
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white leading-tight">
+              A Study in <br/><span className="text-red-600 italic">Contrast.</span>
+            </h2>
+            <p className="max-w-sm text-red-100/60 leading-relaxed">
+              Every garment is a careful balance of structure and flow. Explore the campaign that started it all.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="md:col-span-5 h-[60vh] md:h-[80vh] relative group overflow-hidden rounded-2xl"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=1200&auto=format&fit=crop"
+                alt="Lookbook 1"
+                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-80 mix-blend-lighten"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0202] via-transparent to-transparent opacity-80" />
+            </motion.div>
+
+            <div className="md:col-span-7 flex flex-col gap-8">
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="h-[40vh] relative group overflow-hidden rounded-2xl"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop"
+                  alt="Lookbook 2"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-80 mix-blend-lighten"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0202] via-transparent to-transparent opacity-80" />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                className="h-[40vh] md:w-3/4 ml-auto relative group overflow-hidden rounded-2xl"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=1000&auto=format&fit=crop"
+                  alt="Lookbook 3"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-80 mix-blend-lighten"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0202] via-transparent to-transparent opacity-80" />
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
-      <section className="py-20 bg-black relative border-t border-zinc-900">
+      <section className="py-24 bg-black relative border-t border-zinc-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div 
             initial="hidden"
