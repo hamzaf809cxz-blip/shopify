@@ -1,0 +1,83 @@
+<header class="header">
+  <div class="page-width header__container">
+    <div class="header__left">
+      <nav class="header__inline-menu">
+        <ul class="list-menu list-menu--inline" role="list">
+          <li>
+            <a href="/collections/earbuds-airpods" class="header__menu-item list-menu__item link link--text focus-inset">
+              <span>Earbuds & Airpods</span>
+            </a>
+          </li>
+          <li>
+            <a href="/collections/power-banks" class="header__menu-item list-menu__item link link--text focus-inset">
+              <span>Power Banks</span>
+            </a>
+          </li>
+          <li>
+            <a href="/collections/watches" class="header__menu-item list-menu__item link link--text focus-inset">
+              <span>Watches</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="header__center">
+      <a href="/" class="header__heading-link link link--text focus-inset">
+        <img src="https://www.ajcommunication.online/cdn/shop/files/2024_05_29_19_47_IMG_0560_1.png?height=80&v=1783101482" alt="AJ Communication Store" width="100" class="header__logo">
+      </a>
+    </div>
+
+    <div class="header__right">
+      <div class="header__icons">
+        <a href="/account" class="header__icon header__icon--account link focus-inset">
+          Account
+        </a>
+        <a href="/cart" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+          Cart (0)
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e2e2;
+    padding: 15px 0;
+  }
+  .header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .list-menu--inline {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+  }
+  .header__menu-item {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+  }
+  .header__icons {
+    display: flex;
+    gap: 15px;
+  }
+  .header__icon {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

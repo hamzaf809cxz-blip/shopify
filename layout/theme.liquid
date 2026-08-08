@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#0a0202">
+    <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="{{ canonical_url }}">
 
     {%- if settings.favicon != blank -%}
@@ -24,62 +24,11 @@
 
     {{ content_for_header }}
 
-    {%- style -%}
-      :root {
-        /* Auraz Brand Colors */
-        --color-background: #0a0202;
-        --color-surface: #1a0505;
-        --color-text: #fef2f2;
-        --color-text-dim: rgba(254, 242, 242, 0.7);
-        --color-primary: #dc2626;
-        --color-primary-hover: #ef4444;
-        --color-border: rgba(127, 29, 29, 0.4);
-        
-        /* Typography */
-        --font-body-family: system-ui, -apple-system, sans-serif;
-        --font-heading-family: Georgia, serif;
-      }
-
-      html {
-        box-sizing: border-box;
-        font-size: 16px;
-      }
-
-      *, *::before, *::after {
-        box-sizing: inherit;
-      }
-
-      body {
-        margin: 0;
-        background-color: var(--color-background);
-        color: var(--color-text);
-        font-family: var(--font-body-family);
-        -webkit-font-smoothing: antialiased;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-      }
-
-      main {
-        flex-grow: 1;
-      }
-
-      ::selection {
-        background-color: var(--color-primary);
-        color: #ffffff;
-      }
-
-      /* Basic Layout Classes for Shopify Sections */
-      .page-width {
-        max-width: 80rem; /* 1280px */
-        margin: 0 auto;
-        padding: 0 1rem;
-      }
-    {%- endstyle -%}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ 'theme.js' | asset_url | script_tag }}
   </head>
 
   <body>
-    <!-- Shopify Announcment Bar & Header Sections -->
     {% section 'announcement-bar' %}
     {% section 'header' %}
 
@@ -87,7 +36,6 @@
       {{ content_for_layout }}
     </main>
 
-    <!-- Shopify Footer Section -->
     {% section 'footer' %}
 
     <script>
