@@ -1,257 +1,149 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { Droplets, Leaf, ShieldCheck, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import HeroSpine from '../components/HeroSpine';
-import ParticleWaves from '../components/ParticleWaves';
+import { collections, products } from '../data';
+import { Product } from '../types';
+import { useState } from 'react';
 
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 }
-  }
-};
+interface HomeProps {
+  onProductSelect: (p: Product) => void;
+  onSelectCategory: (cat: string) => void;
+  onAddToCart: (p: Product) => void;
+}
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
-};
+export default function Home({ onProductSelect, onSelectCategory, onAddToCart }: HomeProps) {
+  const [selectedColor, setSelectedColor] = useState('black');
+  const [quantity, setQuantity] = useState(1);
 
-export default function Home() {
   return (
-    <main>
-      {/* Hero Section */}
-      <section className="relative pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden min-h-screen flex items-center">
-        {/* iOS 27 Style Background Gradients & Particles */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1a0505] via-[#0a0202] to-[#2a0808] z-0"></div>
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-red-600/10 blur-[120px] rounded-full mix-blend-screen pointer-events-none z-0"></div>
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-white/5 blur-[100px] rounded-full mix-blend-screen pointer-events-none z-0"></div>
-        
-        <ParticleWaves />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pointer-events-none">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-            <motion.div 
-              initial="hidden"
-              animate="show"
-              variants={staggerContainer}
-              className="max-w-md pointer-events-auto"
-            >
-              {/* iOS 27 Glassmorphic Container */}
-              <div className="bg-white/[0.03] backdrop-blur-2xl border border-white/[0.08] p-8 sm:p-10 rounded-[2.5rem] shadow-[0_8px_32px_rgba(0,0,0,0.4)] relative overflow-hidden">
-                {/* Subtle inner glow */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] to-transparent pointer-events-none"></div>
-                
-                <motion.div variants={fadeUp} className="flex items-center gap-3 mb-6 relative z-10">
-                  <div className="h-[1px] w-8 bg-red-400/50"></div>
-                  <span className="text-xs font-medium tracking-widest uppercase text-red-200/80">The Evolution</span>
-                </motion.div>
-                <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight leading-[1.15] mb-6 text-white relative z-10">
-                  Apparel, <br/>
-                  <span className="text-red-400/80 italic font-light drop-shadow-[0_0_15px_rgba(248,113,113,0.3)]">Redefined.</span>
-                </motion.h1>
-                <motion.p variants={fadeUp} className="text-sm text-red-100/60 mb-8 max-w-sm leading-relaxed relative z-10 font-light">
-                  Experience the perfect balance of minimalist design and maximum performance. Auraz keeps your style perfectly elevated all day in a form factor that moves with you.
-                </motion.p>
-                <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 relative z-10">
-                  <Link to="/collection" className="bg-white/90 backdrop-blur-md text-red-950 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-white transition-all flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]">
-                    Explore
-                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                  <Link to="/about" className="bg-red-950/30 backdrop-blur-md border border-red-500/20 text-red-100 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-red-900/40 transition-colors flex items-center justify-center">
-                    Our Story
-                  </Link>
-                </motion.div>
-              </div>
-            </motion.div>
-            
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 2 }}
-              className="relative flex items-center justify-center h-[500px] lg:h-[700px] pointer-events-none"
-            >
-              <HeroSpine />
-            </motion.div>
+    <div className="w-full">
+      {/* Hero Banner */}
+      <div className="bg-[#61361c] relative w-full aspect-[16/10] overflow-hidden flex items-center">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10" />
+        <div className="relative z-20 px-6 py-8 text-white w-[75%]">
+          <h2 className="text-5xl font-oswald tracking-tight mb-2">SINCE 2020.</h2>
+          <div className="inline-block border border-white rounded-full px-4 py-1 text-[11px] mb-3 uppercase tracking-wide">
+            Online + Physical Presence
+          </div>
+          <p className="text-[9px] tracking-[0.2em] mb-6 uppercase text-white/90 font-medium">PREMIUM • TRENDY • RELIABLE</p>
+          <div className="bg-white text-[#8c4b18] rounded-full w-20 h-20 flex flex-col items-center justify-center font-oswald text-center shadow-lg">
+            <span className="text-3xl leading-none">30%</span>
+            <span className="text-[12px] leading-none mt-0.5">OFF</span>
           </div>
         </div>
-      </section>
+        <div className="absolute right-0 top-0 h-full w-2/3 bg-[url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80')] bg-cover bg-center mix-blend-overlay opacity-80" />
+      </div>
 
-      {/* Features Section */}
-      <section className="py-20 bg-black relative border-t border-zinc-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div 
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={fadeUp}
-            className="text-center max-w-2xl mx-auto mb-16"
-          >
-            <h2 className="text-2xl md:text-3xl font-serif font-bold mb-3 text-white">Engineered for Life</h2>
-            <p className="text-zinc-400 text-sm">Every detail of an Auraz piece is meticulously crafted.</p>
-          </motion.div>
-          
-          <motion.div 
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            className="grid md:grid-cols-3 gap-6 lg:gap-8"
-          >
-            {[
-              {
-                icon: <Droplets className="w-6 h-6 mb-4 text-white" />,
-                title: "All-Day Comfort",
-                desc: "Breathable, high-quality fabrics that regulate temperature."
-              },
-              {
-                icon: <ShieldCheck className="w-6 h-6 mb-4 text-white" />,
-                title: "Premium Materials",
-                desc: "Crafted from ethically sourced, sustainable textiles."
-              },
-              {
-                icon: <Leaf className="w-6 h-6 mb-4 text-white" />,
-                title: "Eco-Conscious",
-                desc: "Designed to last a lifetime, replacing fast fashion alternatives."
-              }
-            ].map((feature, idx) => (
-              <motion.div 
-                key={idx}
-                variants={fadeUp}
-                className="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/50 hover:bg-zinc-800/60 transition-colors group"
-              >
-                <div className="transform group-hover:scale-110 transition-transform duration-300 origin-left">
-                  {feature.icon}
-                </div>
-                <h3 className="text-sm font-bold mb-2 text-zinc-100">{feature.title}</h3>
-                <p className="text-xs text-zinc-400 leading-relaxed">{feature.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Collection Preview */}
-      <section className="py-20 bg-zinc-950 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="flex flex-col md:flex-row justify-between items-end mb-10"
-          >
-            <div className="max-w-xl">
-              <h2 className="text-2xl md:text-3xl font-serif font-bold mb-3 text-white">The Minimalist Collection</h2>
-              <p className="text-zinc-400 text-sm">Available in three signature dark tones.</p>
+      {/* Shop By Collection */}
+      <div className="pt-8 pb-8 px-4 bg-white">
+        <h3 className="text-center text-3xl font-oswald uppercase mb-6 tracking-wide text-black">Shop by Collection</h3>
+        <div className="flex justify-center gap-6">
+          {collections.map(c => (
+            <div
+              key={c.id}
+              className="flex flex-col items-center gap-3 cursor-pointer group"
+              onClick={() => onSelectCategory(c.name)}
+            >
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gray-50 border border-gray-200 overflow-hidden shadow-sm p-1 group-hover:border-black transition-colors">
+                <img src={c.image} alt={c.name} className="w-full h-full object-cover rounded-full" />
+              </div>
+              <span className="text-[11px] font-bold text-center max-w-[90px] leading-tight uppercase tracking-wide text-gray-800 group-hover:text-black">
+                {c.name}
+              </span>
             </div>
-            <Link to="/collection" className="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-white hover:text-zinc-300 transition-colors border-b border-white/30 hover:border-white pb-1">
-              View All <ArrowRight size={14} />
-            </Link>
-          </motion.div>
-
-          <motion.div 
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="grid md:grid-cols-3 gap-6"
-          >
-            {[
-              { name: "Oversized Tee", price: "$45", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop" },
-              { name: "Essential Hoodie", price: "$85", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=800&auto=format&fit=crop" },
-              { name: "Cargo Pants", price: "$95", img: "https://images.unsplash.com/photo-1517433641491-6ceacb14e6d4?q=80&w=800&auto=format&fit=crop" }
-            ].map((product, idx) => (
-              <motion.div 
-                key={idx}
-                variants={fadeUp}
-                whileHover={{ y: -5 }}
-                className="group cursor-pointer"
-              >
-                <div className="aspect-[4/5] bg-zinc-900 rounded-xl overflow-hidden mb-4 relative border border-zinc-800/50">
-                  <img 
-                    src={product.img} 
-                    alt={product.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-70 group-hover:opacity-100"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
-                    <button className="bg-white text-zinc-950 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
-                      Quick Add
-                    </button>
-                  </div>
-                </div>
-                <div className="flex justify-between items-center px-1">
-                  <h3 className="text-sm font-bold text-zinc-100">{product.name}</h3>
-                  <span className="text-xs text-zinc-400">{product.price}</span>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+          ))}
         </div>
-      </section>
+      </div>
 
-      {/* Sustainability / Config Details */}
-      <section className="py-20 bg-zinc-900 border-y border-zinc-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="order-2 lg:order-1 relative max-w-md mx-auto lg:mx-0"
-            >
-              <div className="aspect-square rounded-full overflow-hidden border border-zinc-800/50">
-                <img 
-                  src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=1000&auto=format&fit=crop" 
-                  alt="Textile making" 
-                  className="w-full h-full object-cover opacity-70"
-                  referrerPolicy="no-referrer"
-                />
+      {/* Featured Product */}
+      <div className="px-4 py-8 mx-auto border-t border-gray-100">
+        <div className="mb-4 max-w-lg mx-auto">
+           <img
+             src={products[0].image}
+             className="w-full aspect-square object-cover cursor-pointer bg-gray-50 rounded"
+             alt={products[0].name}
+             onClick={() => onProductSelect(products[0])}
+           />
+           <h2
+             onClick={() => onProductSelect(products[0])}
+             className="text-[22px] font-oswald uppercase mt-4 mb-2 tracking-wide leading-tight cursor-pointer hover:text-gray-600 transition-colors"
+           >
+             {products[0].name}
+           </h2>
+           <div className="flex gap-2 items-center mb-6">
+             <span className="text-gray-900 font-bold text-lg">Rs.{products[0].price.toLocaleString()}.00</span>
+             <span className="text-gray-400 line-through text-sm">Rs.{products[0].originalPrice.toLocaleString()}.00</span>
+           </div>
+
+           <div className="mb-6">
+             <p className="text-[13px] mb-3 text-gray-800 font-medium">Color: <span className="capitalize font-bold">{selectedColor}</span></p>
+             <div className="flex flex-wrap gap-2">
+               {['black', 'white', 'blue', 'green', 'pink'].map((color) => (
+                 <button
+                   key={color}
+                   onClick={() => setSelectedColor(color)}
+                   className={`border px-5 py-2 rounded-full text-[13px] capitalize transition-all ${selectedColor === color ? 'bg-black text-white border-black font-medium' : 'bg-white text-black border-gray-300 hover:border-black'}`}
+                 >
+                   {color}
+                 </button>
+               ))}
+             </div>
+           </div>
+
+           <div className="flex gap-3 h-12">
+             <div className="flex items-center border border-gray-300 rounded w-28 shrink-0 bg-white">
+               <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-10 h-full flex items-center justify-center text-gray-600 font-medium text-lg">-</button>
+               <span className="flex-1 text-center text-[15px] font-medium">{quantity}</span>
+               <button onClick={() => setQuantity(quantity + 1)} className="w-10 h-full flex items-center justify-center text-gray-600 font-medium text-lg">+</button>
+             </div>
+             <button
+               onClick={() => onAddToCart(products[0])}
+               className="flex-1 bg-black text-white rounded flex items-center justify-center gap-2 text-[14px] hover:bg-gray-900 transition-colors font-medium"
+             >
+               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+               Add to cart
+             </button>
+           </div>
+        </div>
+      </div>
+
+      {/* Categories Grid */}
+      <CategorySection title="EARBUDS & AIRPODS" items={products.filter(p => p.category === "EARBUDS & AIRPODS").slice(1)} onProductSelect={onProductSelect} />
+      <CategorySection title="POWER BANKS" items={products.filter(p => p.category === "POWER BANKS")} onProductSelect={onProductSelect} />
+      <CategorySection title="WATCHES" items={products.filter(p => p.category === "WATCHES")} onProductSelect={onProductSelect} />
+
+      {/* Footer */}
+      <footer className="py-8 text-center text-[12px] text-gray-500 mt-4 px-4 bg-white border-t border-gray-100">
+        <p className="mb-2 text-gray-600 font-medium">© 2026 AURAZ Store, Powered by Ecommetrix</p>
+        <p className="space-x-4"><a href="#" className="hover:text-black transition-colors">Terms and Policies</a></p>
+      </footer>
+    </div>
+  );
+}
+
+function CategorySection({ title, items, onProductSelect }: { title: string, items: Product[], onProductSelect: (p: Product) => void }) {
+  if (items.length === 0) return null;
+  return (
+    <div className="px-4 py-6 border-t border-gray-100">
+      <h3 className="text-[22px] font-oswald uppercase mb-6 tracking-wide text-black">{title}</h3>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-6">
+        {items.map(item => (
+          <div key={item.id} className="group cursor-pointer flex flex-col" onClick={() => onProductSelect(item)}>
+            <div className="relative bg-gray-50 aspect-square mb-2 overflow-hidden rounded">
+              <img src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              {item.sale && (
+                <span className="absolute top-0 left-0 bg-white text-black text-[11px] px-2 py-0.5 shadow-sm border border-gray-100 font-medium">
+                  Sale
+                </span>
+              )}
+            </div>
+            <div>
+              <h4 className="text-[14px] leading-tight mb-1 text-gray-800 font-medium group-hover:text-black transition-colors">{item.name}</h4>
+              <div className="flex gap-1 items-center flex-wrap">
+                <span className="text-[14px] text-black font-bold">Rs.{item.price.toLocaleString()}.00</span>
+                <span className="text-gray-400 line-through text-[12px]">Rs.{item.originalPrice.toLocaleString()}.00</span>
               </div>
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4 }}
-                className="absolute -bottom-4 -right-4 bg-zinc-950 border border-zinc-800 p-5 rounded-xl shadow-2xl max-w-[200px]"
-              >
-                <div className="text-2xl font-serif font-bold text-white mb-1">1M+</div>
-                <p className="text-xs text-zinc-400 font-medium leading-tight">Yards of sustainable fabric used.</p>
-              </motion.div>
-            </motion.div>
-            
-            <motion.div 
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              variants={staggerContainer}
-              className="order-1 lg:order-2"
-            >
-              <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-serif font-bold mb-4 text-white">Designed for you.<br/>Built for the planet.</motion.h2>
-              <motion.p variants={fadeUp} className="text-sm text-zinc-400 mb-8 leading-relaxed max-w-md">
-                Auraz isn't just clothing. It's a commitment to reducing waste without compromising on aesthetics or functionality. We use 100% organic cotton and recycled textiles.
-              </motion.p>
-              
-              <div className="space-y-4 max-w-md">
-                {[
-                  { label: "Material", value: "100% Organic Heavyweight Cotton" },
-                  { label: "Fit", value: "Modern relaxed fit" },
-                  { label: "Weight", value: "320 GSM" },
-                  { label: "Care", value: "Machine wash cold" }
-                ].map((spec, idx) => (
-                  <motion.div variants={fadeUp} key={idx} className="flex border-b border-zinc-800/50 pb-3">
-                    <span className="w-1/3 text-xs text-zinc-500 font-medium uppercase tracking-wider">{spec.label}</span>
-                    <span className="w-2/3 text-xs text-zinc-100 font-medium">{spec.value}</span>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
+            </div>
           </div>
-        </div>
-      </section>
-    </main>
+        ))}
+      </div>
+    </div>
   );
 }
