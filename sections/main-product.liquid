@@ -1,0 +1,275 @@
+<div class="product-page page-width">
+  <div class="product__grid">
+
+    <!-- Product Images -->
+    <div class="product__media-wrapper">
+      <div class="product__media">
+        {% if product.featured_media != null %}
+          <img src="{{ product.featured_media | image_url: width: 1024 }}" alt="{{ product.featured_media.alt | escape }}" width="100%">
+        {% else %}
+          <img src="https://www.ajcommunication.online/cdn/shop/files/WhatsAppImage2026-04-18at6.02.05PM.jpg?v=1783101315&width=1024" alt="Premium Wireless Earbuds" width="100%">
+        {% endif %}
+      </div>
+      <div class="product__media-thumbnails">
+        {% for media in product.media %}
+          <img src="{{ media | image_url: width: 120 }}" alt="{{ media.alt | escape }}" onclick="document.querySelector('.product__media img').src = '{{ media | image_url: width: 1024 }}'">
+        {% else %}
+           <img src="https://www.ajcommunication.online/cdn/shop/files/WhatsAppImage2026-04-18at6.02.05PM.jpg?v=1783101315&width=120" alt="Thumb 1">
+           <img src="https://www.ajcommunication.online/cdn/shop/files/WhatsAppImage2026-04-18at6.02.06PM.jpg?v=1783101315&width=120" alt="Thumb 2">
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="product__info-wrapper">
+      <div class="product__info">
+        <h1 class="product__title">{{ product.title | default: "Premium Wireless Earbuds Pro Gen 2 With Free Lanyard" }}</h1>
+
+        <div class="product__price">
+          {% if product.compare_at_price > product.price %}
+            <span class="price-item price-item--sale">{{ product.price | money }}</span>
+            <s class="price-item price-item--regular">{{ product.compare_at_price | money }}</s>
+          {% else %}
+             <span class="price-item">{{ product.price | default: 100000 | money }}</span>
+             {% if product.price == blank %}<s class="price-item price-item--regular">Rs.1,500.00</s>{% endif %}
+          {% endif %}
+        </div>
+
+        <div class="product__bundles">
+          <p class="bundle-title">Bundle & Save</p>
+          <div class="bundle-options">
+            <label class="bundle-option active">
+              <input type="radio" name="bundle" value="1" checked> 1000Rs ( Buy 1 Earbuds 33% Off )
+            </label>
+            <label class="bundle-option">
+              <input type="radio" name="bundle" value="2"> 1800Rs ( Buy 2 Earbuds 40% Off )
+            </label>
+            <label class="bundle-option">
+              <input type="radio" name="bundle" value="3"> 2550Rs ( Buy 3 Earbuds 44% Off )
+            </label>
+          </div>
+        </div>
+
+        <form method="post" action="/cart/add" id="add-to-cart-form" class="product__form">
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+          <div class="product__quantity">
+            <label for="Quantity">Quantity</label>
+            <div class="quantity-input">
+              <button type="button" class="quantity__button" onclick="this.nextElementSibling.stepDown()">-</button>
+              <input type="number" id="Quantity" name="quantity" value="1" min="1">
+              <button type="button" class="quantity__button" onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+          </div>
+
+          <button type="submit" name="add" class="product__submit-button" {% if product.available == false and product.id != blank %}disabled{% endif %}>
+            {% if product.available == false and product.id != blank %}Sold out{% else %}Add to cart{% endif %}
+          </button>
+        </form>
+
+        <div class="product__features-list">
+          <ul>
+            <li>✓ 3-4 Days Delivery Time</li>
+            <li>✓ Fast Customer Support</li>
+            <li>✓ Since 2020</li>
+            <li>✓ Cash On Delivery</li>
+          </ul>
+        </div>
+
+        <div class="product__description">
+          {% if product.description != blank %}
+            {{ product.description }}
+          {% else %}
+            <h2>Premium Wireless Earbuds – Crystal Clear Sound & All-Day Comfort</h2>
+            <p>Upgrade your audio experience with our sleek and powerful wireless earbuds. Designed for everyday use, these earbuds deliver deep bass, clear vocals, and stable connectivity—perfect for calls, music, and gaming.</p>
+
+            <h3>✨ Why Customers Love It:</h3>
+            <ul>
+              <li>🎧 <strong>Hi-Quality Sound</strong> – Rich bass with clear treble for immersive listening</li>
+              <li>🔋 <strong>Long Battery Life</strong> – Enjoy hours of uninterrupted use with fast charging case</li>
+              <li>📶 <strong>Stable Bluetooth Connection</strong> – Smooth, lag-free performance</li>
+              <li>🧠 <strong>Smart Touch Control</strong> – Control music & calls with a single tap</li>
+              <li>😌 <strong>Comfort Fit Design</strong> – Lightweight & secure for all-day wear</li>
+              <li>🎤 <strong>Built-in Mic</strong> – Clear voice calls anytime, anywhere</li>
+            </ul>
+
+            <h3>📦 What’s in the Box:</h3>
+            <ul>
+              <li>2x Wireless Earbuds</li>
+              <li>1x Charging Case</li>
+              <li>1x Charging Cable</li>
+              <li>User Manual</li>
+            </ul>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .product-page {
+    padding: 40px 0;
+  }
+  .product__grid {
+    display: flex;
+    gap: 40px;
+  }
+  .product__media-wrapper {
+    flex: 1;
+  }
+  .product__info-wrapper {
+    flex: 1;
+  }
+  .product__media img {
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+  .product__media-thumbnails {
+    display: flex;
+    gap: 10px;
+  }
+  .product__media-thumbnails img {
+    border-radius: 5px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+  }
+  .product__title {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  .product__price {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .price-item--sale {
+    color: #e53935;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .price-item--regular {
+    color: #888;
+  }
+
+  .product__bundles {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+  }
+  .bundle-title {
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+  .bundle-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bundle-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .bundle-option.active {
+    border-color: #000;
+  }
+
+  .product__quantity {
+    margin-bottom: 20px;
+  }
+  .quantity-input {
+    display: flex;
+    align-items: center;
+    width: 120px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .quantity__button {
+    background: #f5f5f5;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+  }
+  .quantity-input input {
+    width: 100%;
+    text-align: center;
+    border: none;
+    padding: 10px 0;
+    outline: none;
+  }
+
+  .product__submit-button {
+    width: 100%;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 30px;
+  }
+  .product__submit-button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .product__features-list {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+  }
+  .product__features-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .product__features-list li {
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .product__description {
+    line-height: 1.6;
+  }
+  .product__description h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  .product__description h3 {
+    font-size: 18px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+  }
+  .product__description ul {
+    padding-left: 20px;
+  }
+  .product__description li {
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 768px) {
+    .product__grid {
+      flex-direction: column;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Template",
+  "settings": []
+}
+{% endschema %}
