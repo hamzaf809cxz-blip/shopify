@@ -1,0 +1,36 @@
+<div class="border-b border-gray-200 py-1.5 px-2 sm:px-3 flex items-center justify-between text-[11px] sm:text-sm font-semibold" style="background-color: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; border-color: {{ section.settings.border_color }};">
+  <div class="text-center flex-1 truncate px-2" style="color: {{ section.settings.text_color }};">
+    {{ section.settings.text }}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement Text",
+      "default": "⚠️ Delivery Rs. 250 due to fuel prices - Will reduce soon. ⚠️"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1f2937"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#e5e7eb"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,9 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "whatsapp_number": "923000000000",
+      "whatsapp_message": "Hello, I am interested in your products!"
+    }
+  }
+}

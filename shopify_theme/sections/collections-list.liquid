@@ -1,0 +1,37 @@
+<div class="py-12 px-4 text-center max-w-screen-2xl mx-auto" style="background-color: {{ section.settings.bg_color }};">
+  {% if section.settings.title != blank %}
+    <h2 class="text-2xl sm:text-3xl font-serif font-bold tracking-wider mb-8 uppercase animate-slide-up" style="color: {{ section.settings.text_color }};">{{ section.settings.title }}</h2>
+  {% endif %}
+
+  <div class="flex justify-start md:justify-center gap-4 sm:gap-6 overflow-x-auto pb-6 snap-x hide-scrollbar">
+    {% for block in section.blocks %}
+      {% if block.settings.collection %}
+        {% assign collection = collections[block.settings.collection] %}
+        <a href="{{ collection.url }}" class="group flex flex-col items-center gap-3 min-w-[120px] snap-center cursor-pointer animate-fade-in" style="animation-delay: {{ forloop.index0 | times: 100 }}ms;">
+          <div class="w-24 h-24 sm:w-[120px] sm:h-[120px] rounded-full overflow-hidden border-2 p-1 shadow-md group-hover:shadow-lg transition-all duration-300 ease-out transform group-hover:-translate-y-2" style="border-color: {{ section.settings.border_color }}; background-color: {{ section.settings.bg_color }};">
+            <img src="{{ collection.image | default: collection.products.first.featured_image | img_url: '400x400', crop: 'center' }}" alt="{{ collection.title }}" class="w-full h-full object-cover rounded-full transition-transform duration-700 group-hover:scale-110">
+          </div>
+          <span class="text-xs sm:text-sm font-bold tracking-wider" style="color: {{ section.settings.text_color }};">{{ collection.title | upcase }}</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Shop By Collection",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "SHOP BY COLLECTION" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text Color", "default": "#111827" },
+    { "type": "color", "id": "border_color", "label": "Ring Color", "default": "#e5e7eb" }
+  ],
+  "blocks": [
+    { "type": "collection", "name": "Collection", "settings": [ { "type": "collection", "id": "collection", "label": "Collection" } ] }
+  ],
+  "presets": [
+    { "name": "Shop By Collection" }
+  ]
+}
+{% endschema %}

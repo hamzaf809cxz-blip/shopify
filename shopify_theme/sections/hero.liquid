@@ -1,0 +1,92 @@
+<div class="w-full aspect-[4/3] sm:aspect-[21/9] lg:aspect-[3/1] bg-gray-200 overflow-hidden relative group">
+  {% if section.settings.image %}
+    <img src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.heading | escape }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+  {% else %}
+    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop" alt="Hero" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+  {% endif %}
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black/{{ section.settings.overlay_opacity }} flex flex-col items-center justify-center text-center p-6 sm:p-12">
+    {% if section.settings.subheading != blank %}
+      <p class="text-white/90 text-xs sm:text-sm md:text-base font-semibold uppercase tracking-widest mb-2 sm:mb-4 animate-slide-down" style="color: {{ section.settings.text_color }};">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-6 sm:mb-8 max-w-4xl leading-tight drop-shadow-md animate-fade-in delay-200" style="color: {{ section.settings.text_color }};">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.button_label != blank %}
+      <a href="{{ section.settings.button_link }}" class="inline-block bg-white text-black font-bold text-sm sm:text-base px-8 sm:px-10 py-3 sm:py-4 rounded hover:bg-gray-100 transition-colors shadow-lg hover:shadow-xl hover:-translate-y-1 transform duration-300 animate-slide-up delay-400" style="background-color: {{ section.settings.button_bg_color }}; color: {{ section.settings.button_text_color }};">
+        {{ section.settings.button_label }}
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Image",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "label": "Overlay Opacity (%)",
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "DISCOVER TRUE ELEGANCE"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "New Collection 2024"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    }
+  ],
+  "presets": [
+    { "name": "Hero Image" }
+  ]
+}
+{% endschema %}

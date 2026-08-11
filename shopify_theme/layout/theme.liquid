@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ page_title }} - Auraz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    {{ content_for_header }}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <style>
+      .hide-scrollbar::-webkit-scrollbar { display: none; }
+      .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 flex flex-col relative overflow-x-hidden">
+
+    <!-- Top Sale Countdown -->
+    <div class="bg-black text-white text-center py-1 flex flex-col items-center justify-center text-[10px] sm:text-xs tracking-wider font-bold">
+      <div class="flex items-center gap-2">
+        <span class="text-yellow-500">SALE</span> ENDS IN:
+        <div class="flex items-center gap-1.5 ml-2 text-base sm:text-lg">
+          <div class="flex flex-col items-center leading-none bg-white/10 px-2 py-1 rounded"><span class="font-bold" id="countdown-days">02</span><span class="text-[7px] sm:text-[8px] font-normal uppercase mt-0.5">Days</span></div> :
+          <div class="flex flex-col items-center leading-none bg-white/10 px-2 py-1 rounded"><span class="font-bold" id="countdown-hours">23</span><span class="text-[7px] sm:text-[8px] font-normal uppercase mt-0.5">Hours</span></div> :
+          <div class="flex flex-col items-center leading-none bg-white/10 px-2 py-1 rounded"><span class="font-bold" id="countdown-mins">59</span><span class="text-[7px] sm:text-[8px] font-normal uppercase mt-0.5">Mins</span></div> :
+          <div class="flex flex-col items-center leading-none bg-white/10 px-2 py-1 rounded"><span class="font-bold text-yellow-500" id="countdown-secs">43</span><span class="text-[7px] sm:text-[8px] font-normal uppercase mt-0.5 text-yellow-500">Secs</span></div>
+        </div>
+      </div>
+    </div>
+
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main class="flex-1 w-full max-w-screen-2xl mx-auto" role="main">
+      {{ content_for_layout }}
+    </main>
+    {% section 'footer' %}
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/{{ settings.whatsapp_number | default: '923000000000' }}?text={{ settings.whatsapp_message | default: 'Hello, I am interested in your products!' | url_encode }}" target="_blank" class="fixed bottom-20 lg:bottom-8 right-6 bg-[#25D366] text-white rounded-full p-3.5 shadow-lg shadow-black/20 z-30 flex items-center justify-center hover:bg-[#128C7E] hover:scale-110 transition-all duration-300">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.88-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    </a>
+
+    <!-- Modals and Overlays (Static UI for exact match) -->
+
+    <!-- Menu Overlay -->
+    <div id="menu-overlay" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex" tabindex="0" onclick="closeMenu()">
+      <div class="bg-white w-4/5 max-w-sm h-full flex flex-col shadow-2xl" onclick="event.stopPropagation()">
+        <div class="flex justify-between items-center p-4 border-b bg-[#1a1a1a] text-white">
+          <div class="font-serif text-[#d4af37] font-bold tracking-[0.15em] text-[18px] uppercase drop-shadow-sm">AURAZ</div>
+          <button onclick="closeMenu()" class="p-1 hover:text-yellow-500 transition-colors"><span class="material-icons">close</span></button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6">
+          <ul class="flex flex-col gap-4 font-semibold text-base text-gray-800">
+            <li><a href="{{ routes.root_url }}" class="flex items-center justify-between pb-3 border-b border-gray-100 hover:text-[#c4a47c] transition-colors"><span>Home</span> <span class="material-icons text-gray-400">chevron_right</span></a></li>
+            <li><a href="/collections/all" class="flex items-center justify-between pb-3 border-b border-gray-100 hover:text-[#c4a47c] transition-colors"><span>Shop</span> <span class="material-icons text-gray-400">chevron_right</span></a></li>
+            <li><a href="/collections" class="flex items-center justify-between pb-3 border-b border-gray-100 hover:text-[#c4a47c] transition-colors"><span>Categories</span> <span class="material-icons text-gray-400">chevron_right</span></a></li>
+            <li><a href="/pages/contact" class="flex items-center justify-between pb-3 border-b border-gray-100 hover:text-[#c4a47c] transition-colors"><span>Contact Us</span> <span class="material-icons text-gray-400">chevron_right</span></a></li>
+          </ul>
+
+          <div class="mt-6">
+            <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Follow Us</h3>
+            <div class="flex gap-4">
+              <a href="https://instagram.com" target="_blank" class="text-gray-400 hover:text-[#e1306c] transition-colors"><span class="material-icons">photo_camera</span></a>
+              <a href="https://facebook.com" target="_blank" class="text-gray-400 hover:text-[#1877f2] transition-colors"><span class="material-icons">facebook</span></a>
+              <a href="https://youtube.com" target="_blank" class="text-gray-400 hover:text-[#ff0000] transition-colors"><span class="material-icons">play_circle_filled</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 bg-gray-50 border-t border-gray-200">
+           <button onclick="closeMenu(); openLogin()" class="w-full flex items-center justify-center gap-2 bg-white border-2 border-gray-200 py-2 rounded-lg font-bold text-gray-800 hover:bg-gray-100 transition-colors">
+              <span class="material-icons">person</span> Log In
+           </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="login-overlay" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end sm:items-center sm:justify-center">
+      <div class="bg-white w-full sm:w-[420px] rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl">
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-2xl font-bold tracking-tight">Account</h2>
+          <button onclick="document.getElementById('login-overlay').classList.add('hidden')" class="p-2 bg-gray-100 hover:bg-gray-200 rounded-full transition-colors"><span class="material-icons text-sm w-5 h-5 leading-none">close</span></button>
+        </div>
+        <div class="flex flex-col gap-3 mb-5">
+          <button class="bg-[#5a31f4] text-white rounded-xl py-2.5 font-semibold text-base hover:bg-opacity-90 transition-opacity shadow-sm shadow-[#5a31f4]/30">Sign in with shop</button>
+          <button class="bg-white border-2 border-gray-200 text-gray-800 rounded-xl py-2.5 font-semibold text-base hover:border-gray-300 hover:bg-gray-50 transition-colors">Other sign in options</button>
+        </div>
+        <div class="flex gap-4">
+          <button class="flex-1 flex flex-col items-center justify-center gap-2 border border-gray-200 rounded-xl py-4 font-medium hover:bg-gray-50 hover:border-gray-300 transition-colors text-gray-700">
+            <span class="material-icons text-gray-500">inventory_2</span> Orders
+          </button>
+          <button class="flex-1 flex flex-col items-center justify-center gap-2 border border-gray-200 rounded-xl py-4 font-medium hover:bg-gray-50 hover:border-gray-300 transition-colors text-gray-700">
+            <span class="material-icons text-gray-500">person</span> Profile
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="cart-overlay" class="hidden fixed inset-0 bg-white z-50 flex flex-col">
+      <div class="flex justify-between items-center p-4 border-b border-gray-200 shadow-sm">
+        <h2 class="text-xl font-bold tracking-tight">CART</h2>
+        <button onclick="document.getElementById('cart-overlay').classList.add('hidden')" class="p-2 hover:bg-gray-100 rounded-full transition-colors"><span class="material-icons">close</span></button>
+      </div>
+      <div class="flex-1 flex flex-col items-center justify-center p-4 text-center bg-gray-50">
+        <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-6 shadow-inner">
+           <span class="material-icons text-4xl text-gray-400">shopping_bag</span>
+        </div>
+        <h2 class="text-2xl font-bold mb-3">YOUR CART IS EMPTY</h2>
+        <p class="text-gray-600 mb-5 max-w-xs mx-auto">Have an account? <button class="underline font-bold text-[#c4a47c] hover:text-[#b09068]">Log in</button> to check out faster.</p>
+        <button onclick="document.getElementById('cart-overlay').classList.add('hidden')" class="bg-[#1a1a1a] text-white px-6 py-2.5 rounded-xl text-lg font-bold hover:bg-black transition-colors shadow-md w-full max-w-sm">Continue shopping</button>
+      </div>
+    </div>
+
+    <script>
+      function openLogin() { document.getElementById('login-overlay').classList.remove('hidden'); }
+      function openMenu() { document.getElementById('menu-overlay').classList.remove('hidden'); }
+      function closeMenu() { document.getElementById('menu-overlay').classList.add('hidden'); }
+            function openCart() { document.getElementById('cart-overlay').classList.remove('hidden'); }
+      function initCountdown() {
+        const endDate = new Date();
+        endDate.setDate(endDate.getDate() + 3);
+
+        setInterval(() => {
+          const now = new Date().getTime();
+          const distance = endDate.getTime() - now;
+
+          if (distance < 0) return;
+
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+          const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+          const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+          const seconds = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+
+          if (document.getElementById('countdown-days')) document.getElementById('countdown-days').textContent = days;
+          if (document.getElementById('countdown-hours')) document.getElementById('countdown-hours').textContent = hours;
+          if (document.getElementById('countdown-mins')) document.getElementById('countdown-mins').textContent = minutes;
+          if (document.getElementById('countdown-secs')) document.getElementById('countdown-secs').textContent = seconds;
+        }, 1000);
+      }
+      initCountdown();
+    </script>
+  </body>
+</html>

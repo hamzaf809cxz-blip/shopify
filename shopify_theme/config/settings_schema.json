@@ -1,0 +1,27 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Auraz Custom Theme",
+    "theme_author": "AI",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://shopify.com",
+    "theme_support_url": "https://support.shopify.com"
+  },
+  {
+    "name": "WhatsApp Settings",
+    "settings": [
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp Number (with country code, no +)",
+        "default": "923000000000"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_message",
+        "label": "Default Message",
+        "default": "Hello, I am interested in your products!"
+      }
+    ]
+  }
+]
