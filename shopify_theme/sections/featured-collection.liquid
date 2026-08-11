@@ -1,7 +1,7 @@
-<div class="py-12 px-4 max-w-screen-2xl mx-auto" style="background-color: {{ section.settings.bg_color }};">
+<div class="px-4 max-w-screen-2xl mx-auto" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; background-color: {{ section.settings.bg_color }};">
   <div class="mb-10">
     <div class="flex items-end justify-between mb-6 border-b pb-2" style="border-color: {{ section.settings.border_color }};">
-      <h2 class="text-xl sm:text-2xl font-serif font-bold tracking-wider uppercase animate-slide-right" style="color: {{ section.settings.text_color }};">
+      <h2 class="font-serif font-bold tracking-wider uppercase animate-slide-right" style="color: {{ section.settings.text_color }}; font-size: {{ section.settings.heading_size }}px;">
         {{ section.settings.title | default: section.settings.collection.title }}
       </h2>
       {% if section.settings.show_view_all and section.settings.collection != blank %}
@@ -11,15 +11,26 @@
       {% endif %}
     </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="grid gap-4 sm:gap-6" style="grid-template-columns: repeat({{ section.settings.grid_mobile }}, minmax(0, 1fr));">
+      <style>
+        @media (min-width: 768px) {
+          #shopify-section-{{ section.id }} .grid { grid-template-columns: repeat({{ section.settings.grid_tablet }}, minmax(0, 1fr)) !important; }
+        }
+        @media (min-width: 1024px) {
+          #shopify-section-{{ section.id }} .grid { grid-template-columns: repeat({{ section.settings.grid_desktop }}, minmax(0, 1fr)) !important; }
+        }
+      </style>
+
       {% for product in section.settings.collection.products limit: section.settings.limit %}
-        <div class="animate-fade-in" style="animation-delay: {{ forloop.index0 | times: 100 }}ms;">
+        <div class="animate-fade-in" style="animation-delay: {{ forloop.index0 | modulo: 12 | times: 50 }}ms;">
           {% render 'product-card', product: product %}
         </div>
       {% else %}
         {% for i in (1..section.settings.limit) %}
-          <div class="animate-fade-in" style="animation-delay: {{ forloop.index0 | times: 100 }}ms;">
-            <div class="bg-gray-100 aspect-square rounded-lg flex items-center justify-center text-gray-400 mb-3">Product Image</div>
+          <div class="animate-fade-in" style="animation-delay: {{ forloop.index0 | modulo: 12 | times: 50 }}ms;">
+            <div class="bg-gray-100 aspect-square rounded-lg flex items-center justify-center text-gray-400 mb-3 border border-gray-200">
+              <span class="material-icons text-4xl opacity-50">image</span>
+            </div>
             <div class="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
             <div class="h-4 bg-gray-200 rounded w-1/4"></div>
           </div>
@@ -34,12 +45,24 @@
   "name": "Featured Collection",
   "settings": [
     { "type": "text", "id": "title", "label": "Heading (Optional)", "info": "Leave blank to use collection title." },
+    { "type": "range", "id": "heading_size", "min": 16, "max": 48, "step": 2, "unit": "px", "label": "Heading Size", "default": 24 },
     { "type": "collection", "id": "collection", "label": "Collection" },
-    { "type": "range", "id": "limit", "min": 4, "max": 16, "step": 4, "label": "Products to show", "default": 8 },
+    { "type": "range", "id": "limit", "min": 2, "max": 24, "step": 1, "label": "Products to show", "default": 8 },
     { "type": "checkbox", "id": "show_view_all", "label": "Show 'View All' Link", "default": true },
+
+    { "type": "header", "content": "Grid Layout" },
+    { "type": "range", "id": "grid_desktop", "min": 2, "max": 6, "step": 1, "label": "Products per row (Desktop)", "default": 4 },
+    { "type": "range", "id": "grid_tablet", "min": 2, "max": 4, "step": 1, "label": "Products per row (Tablet)", "default": 3 },
+    { "type": "select", "id": "grid_mobile", "label": "Products per row (Mobile)", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" } ], "default": "2" },
+
+    { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg_color", "label": "Background Color", "default": "transparent" },
     { "type": "color", "id": "text_color", "label": "Text Color", "default": "#111827" },
-    { "type": "color", "id": "border_color", "label": "Border Color", "default": "#e5e7eb" }
+    { "type": "color", "id": "border_color", "label": "Border Color", "default": "#e5e7eb" },
+
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top Padding", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom Padding", "default": 48 }
   ],
   "presets": [
     { "name": "Featured Collection" }
