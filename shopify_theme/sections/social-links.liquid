@@ -1,0 +1,67 @@
+<!-- Social Links Section -->
+<div class="px-4 animate-in fade-in slide-in-from-bottom-5 duration-700 ease-out" style="background-color: {{ section.settings.bg_color }}; padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="max-w-screen-xl mx-auto" style="text-align: {{ section.settings.text_alignment }};">
+    <h2 class="font-serif font-bold tracking-wider mb-8 uppercase" style="color: {{ section.settings.heading_color }}; font-size: {{ section.settings.heading_size }}px;">{{ section.settings.title }}</h2>
+
+    <div class="flex gap-6 {% if section.settings.text_alignment == 'center' %}justify-center{% elsif section.settings.text_alignment == 'right' %}justify-end{% else %}justify-start{% endif %}">
+      {% if section.settings.instagram_link != blank %}
+        <a href="{{ section.settings.instagram_link }}" target="_blank" class="w-12 h-12 flex items-center justify-center rounded-full border transition-all duration-300 hover:scale-110 shadow-sm" style="background-color: {{ section.settings.icon_bg }}; border-color: {{ section.settings.icon_border }}; color: {{ section.settings.icon_color }};" onmouseover="this.style.color='#e1306c'; this.style.borderColor='#e1306c'; this.style.backgroundColor='#fdf2f8';" onmouseout="this.style.color='{{ section.settings.icon_color }}'; this.style.borderColor='{{ section.settings.icon_border }}'; this.style.backgroundColor='{{ section.settings.icon_bg }}';">
+          <span class="material-icons">photo_camera</span>
+        </a>
+      {% endif %}
+
+      {% if section.settings.facebook_link != blank %}
+        <a href="{{ section.settings.facebook_link }}" target="_blank" class="w-12 h-12 flex items-center justify-center rounded-full border transition-all duration-300 hover:scale-110 shadow-sm" style="background-color: {{ section.settings.icon_bg }}; border-color: {{ section.settings.icon_border }}; color: {{ section.settings.icon_color }};" onmouseover="this.style.color='#1877f2'; this.style.borderColor='#1877f2'; this.style.backgroundColor='#eff6ff';" onmouseout="this.style.color='{{ section.settings.icon_color }}'; this.style.borderColor='{{ section.settings.icon_border }}'; this.style.backgroundColor='{{ section.settings.icon_bg }}';">
+          <span class="material-icons">facebook</span>
+        </a>
+      {% endif %}
+
+      {% if section.settings.tiktok_link != blank %}
+        <a href="{{ section.settings.tiktok_link }}" target="_blank" class="w-12 h-12 flex items-center justify-center rounded-full border transition-all duration-300 hover:scale-110 shadow-sm" style="background-color: {{ section.settings.icon_bg }}; border-color: {{ section.settings.icon_border }}; color: {{ section.settings.icon_color }};" onmouseover="this.style.color='#000000'; this.style.borderColor='#000000'; this.style.backgroundColor='#f3f4f6';" onmouseout="this.style.color='{{ section.settings.icon_color }}'; this.style.borderColor='{{ section.settings.icon_border }}'; this.style.backgroundColor='{{ section.settings.icon_bg }}';">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.66-.41 3.32-1.2 4.74-1.22 2.18-3.41 3.65-5.89 3.92-2.48.27-4.99-.44-6.85-2.01-1.78-1.51-2.85-3.8-2.8-6.14.05-2.31 1.2-4.5 3.01-5.96 1.76-1.42 4.1-2 6.32-1.63v4.06c-1.39-.18-2.83.05-3.95.83-.98.68-1.67 1.76-1.79 2.92-.12 1.16.29 2.34 1.11 3.16.82.82 1.99 1.25 3.14 1.13 1.15-.12 2.19-.83 2.8-1.76.61-.93.93-2.07.93-3.22V.02z"/></svg>
+        </a>
+      {% endif %}
+
+      {% if section.settings.youtube_link != blank %}
+        <a href="{{ section.settings.youtube_link }}" target="_blank" class="w-12 h-12 flex items-center justify-center rounded-full border transition-all duration-300 hover:scale-110 shadow-sm" style="background-color: {{ section.settings.icon_bg }}; border-color: {{ section.settings.icon_border }}; color: {{ section.settings.icon_color }};" onmouseover="this.style.color='#ff0000'; this.style.borderColor='#ff0000'; this.style.backgroundColor='#fef2f2';" onmouseout="this.style.color='{{ section.settings.icon_color }}'; this.style.borderColor='{{ section.settings.icon_border }}'; this.style.backgroundColor='{{ section.settings.icon_bg }}';">
+          <span class="material-icons">play_circle_filled</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Social Links",
+  "settings": [
+    { "type": "header", "content": "Text Content" },
+    { "type": "text", "id": "title", "label": "Section Title", "default": "Join Our Community" },
+    { "type": "range", "id": "heading_size", "min": 16, "max": 48, "step": 2, "unit": "px", "label": "Heading Size", "default": 24 },
+    { "type": "select", "id": "text_alignment", "label": "Alignment", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" } ], "default": "center" },
+
+    { "type": "header", "content": "Social Links" },
+    { "type": "url", "id": "instagram_link", "label": "Instagram Link", "default": "https://instagram.com" },
+    { "type": "url", "id": "facebook_link", "label": "Facebook Link", "default": "https://facebook.com" },
+    { "type": "url", "id": "tiktok_link", "label": "TikTok Link", "default": "https://tiktok.com" },
+    { "type": "url", "id": "youtube_link", "label": "YouTube Link", "default": "https://youtube.com" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "transparent" },
+    { "type": "color", "id": "heading_color", "label": "Heading Color", "default": "#111827" },
+    { "type": "color", "id": "icon_bg", "label": "Icon Background", "default": "#f9fafb" },
+    { "type": "color", "id": "icon_color", "label": "Icon Color", "default": "#6b7280" },
+    { "type": "color", "id": "icon_border", "label": "Icon Border", "default": "#e5e7eb" },
+
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top Padding", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom Padding", "default": 64 }
+  ],
+  "presets": [
+    {
+      "name": "Social Links",
+      "category": "Social"
+    }
+  ]
+}
+{% endschema %}

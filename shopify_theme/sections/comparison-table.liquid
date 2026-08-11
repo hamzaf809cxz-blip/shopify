@@ -1,0 +1,94 @@
+<div class="px-4 max-w-4xl mx-auto" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; background-color: {{ section.settings.bg_color }};">
+  <h2 class="font-serif font-bold tracking-wider mb-10 text-center uppercase animate-slide-down" style="color: {{ section.settings.heading_color }}; font-size: {{ section.settings.heading_size }}px;">{{ section.settings.title }}</h2>
+
+  <div class="overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-500 animate-slide-up" style="background-color: {{ section.settings.card_bg_color }}; border: 1px solid {{ section.settings.border_color }};">
+    <table class="w-full text-sm sm:text-base text-left">
+      <thead style="background-color: {{ section.settings.header_bg_color }}; color: {{ section.settings.header_text_color }}; border-bottom: 1px solid {{ section.settings.border_color }};">
+        <tr>
+          <th class="px-4 py-4 sm:px-6 uppercase font-bold text-xs sm:text-sm tracking-wider w-1/3">{{ section.settings.col1_heading }}</th>
+          <th class="px-4 py-4 sm:px-6 text-center border-l uppercase font-bold text-xs sm:text-sm tracking-wider w-1/3" style="border-color: {{ section.settings.border_color }};">{{ section.settings.col2_heading }}</th>
+          <th class="px-4 py-4 sm:px-6 text-center border-l uppercase font-bold text-xs sm:text-sm tracking-wider w-1/3" style="border-color: {{ section.settings.border_color }};">{{ section.settings.col3_heading }}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y" style="border-color: {{ section.settings.border_color }};">
+        {% for block in section.blocks %}
+          <tr class="hover:bg-black/5 transition-colors group">
+            <td class="px-4 py-3 sm:px-6 font-semibold" style="color: {{ section.settings.text_color }};">{{ block.settings.aspect }}</td>
+
+            <td class="px-4 py-3 sm:px-6 text-center border-l relative" style="border-color: {{ section.settings.border_color }};">
+              <div class="absolute inset-0 bg-green-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <span class="relative z-10 font-bold flex items-center justify-center gap-1" style="color: {{ section.settings.positive_color }};">
+                {% if block.settings.our_value == 'check' %}
+                  <span class="material-icons text-[20px]">check_circle</span>
+                {% else %}
+                  {{ block.settings.our_value }}
+                {% endif %}
+              </span>
+            </td>
+
+            <td class="px-4 py-3 sm:px-6 text-center border-l relative" style="border-color: {{ section.settings.border_color }};">
+              <div class="absolute inset-0 bg-red-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <span class="relative z-10 font-medium flex items-center justify-center gap-1" style="color: {{ section.settings.negative_color }};">
+                {% if block.settings.other_value == 'close' %}
+                  <span class="material-icons text-[20px]">cancel</span>
+                {% else %}
+                  {{ block.settings.other_value }}
+                {% endif %}
+              </span>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Comparison Table",
+  "settings": [
+    { "type": "header", "content": "Headings" },
+    { "type": "text", "id": "title", "label": "Section Heading", "default": "WHY CHOOSE US" },
+    { "type": "range", "id": "heading_size", "min": 16, "max": 48, "step": 2, "unit": "px", "label": "Heading Size", "default": 24 },
+    { "type": "text", "id": "col1_heading", "label": "Column 1 Heading", "default": "ASPECT" },
+    { "type": "text", "id": "col2_heading", "label": "Column 2 Heading", "default": "AURAZ" },
+    { "type": "text", "id": "col3_heading", "label": "Column 3 Heading", "default": "OTHER BRANDS" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Section Background", "default": "transparent" },
+    { "type": "color", "id": "card_bg_color", "label": "Table Background", "default": "#ffffff" },
+    { "type": "color", "id": "heading_color", "label": "Main Heading Color", "default": "#111827" },
+    { "type": "color", "id": "text_color", "label": "Row Text Color", "default": "#111827" },
+    { "type": "color", "id": "border_color", "label": "Border Color", "default": "#e5e7eb" },
+    { "type": "color", "id": "header_bg_color", "label": "Table Header Background", "default": "#f3f4f6" },
+    { "type": "color", "id": "header_text_color", "label": "Table Header Text Color", "default": "#374151" },
+    { "type": "color", "id": "positive_color", "label": "Positive Icon/Text Color", "default": "#16a34a" },
+    { "type": "color", "id": "negative_color", "label": "Negative Icon/Text Color", "default": "#ef4444" },
+
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top Padding", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom Padding", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison Row",
+      "settings": [
+        { "type": "text", "id": "aspect", "label": "Aspect to compare", "default": "Quality" },
+        { "type": "text", "id": "our_value", "label": "Our Value (type 'check' for icon)", "default": "check" },
+        { "type": "text", "id": "other_value", "label": "Other Value (type 'close' for icon)", "default": "close" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison Table",
+      "blocks": [
+        { "type": "row", "settings": { "aspect": "Price", "our_value": "Affordable", "other_value": "Expensive" } },
+        { "type": "row", "settings": { "aspect": "Durability", "our_value": "check", "other_value": "close" } },
+        { "type": "row", "settings": { "aspect": "Warranty", "our_value": "check", "other_value": "close" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

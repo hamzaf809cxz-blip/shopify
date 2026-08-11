@@ -1,0 +1,15 @@
+<a href="{{ product.url }}" class="group block bg-white rounded-lg p-2 sm:p-3 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500 ease-out border border-transparent hover:border-[#d4af37]/20">
+  <div class="relative bg-gradient-to-b from-[#f8f9fa] to-[#e9ecef] aspect-square rounded overflow-hidden mb-3">
+    <img src="{{ product.featured_image | img_url: '600x600' }}" alt="{{ product.title | escape }}" class="w-full h-full object-cover mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+    {% if product.compare_at_price > product.price %}
+      <div class="absolute top-2 right-2 bg-black text-white text-xs font-bold px-2 py-1 z-10">Sale</div>
+    {% endif %}
+  </div>
+  <h3 class="text-xs sm:text-sm font-medium text-gray-900 leading-snug mb-1 line-clamp-2 h-8 sm:h-10">{{ product.title }}</h3>
+  <div class="flex items-center gap-1 text-xs sm:text-sm mt-0.5">
+    <span class="text-gray-900 font-bold">Rs.{{ product.price | money_without_currency }}</span>
+    {% if product.compare_at_price > product.price %}
+      <span class="text-gray-500 line-through text-xs">Rs.{{ product.compare_at_price | money_without_currency }}</span>
+    {% endif %}
+  </div>
+</a>

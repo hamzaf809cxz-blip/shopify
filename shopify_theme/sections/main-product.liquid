@@ -1,0 +1,190 @@
+<div class="max-w-2xl mx-auto lg:max-w-7xl px-4 lg:grid lg:grid-cols-2 lg:gap-12 animate-slide-up" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; background-color: {{ section.settings.bg_color }};">
+
+  <!-- Image Gallery -->
+  <div class="relative w-full aspect-[4/5] sm:aspect-square bg-[#f4f4f4] lg:rounded-xl overflow-hidden mb-8 lg:mb-0 shadow-sm border" style="border-color: {{ section.settings.border_color }};">
+    <img src="{{ product.featured_image | img_url: '1000x1000' }}" alt="{{ product.title | escape }}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+  </div>
+
+  <!-- Product Info -->
+  <div class="flex flex-col gap-6 animate-fade-in delay-200">
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'title' %}
+          <div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold uppercase tracking-tight mb-3 leading-tight" style="color: {{ block.settings.color }};">{{ product.title }}</h1>
+            <div class="flex items-end gap-3">
+              <span class="text-2xl sm:text-3xl font-bold" style="color: {{ block.settings.price_color }};">Rs.{{ product.price | money_without_currency }}</span>
+              {% if product.compare_at_price > product.price %}
+                <span class="text-gray-500 line-through text-lg sm:text-xl mb-0.5">Rs.{{ product.compare_at_price | money_without_currency }}</span>
+                <span class="text-xs font-bold px-2 py-1 rounded-sm mb-1 ml-2" style="background-color: {{ block.settings.sale_badge_bg }}; color: {{ block.settings.sale_badge_text }};">SAVE {{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}%</span>
+              {% endif %}
+            </div>
+          </div>
+
+        {% when 'description' %}
+          {% if product.description != blank %}
+            <div class="prose prose-sm max-w-none text-base leading-relaxed opacity-90" style="color: {{ block.settings.color }};">
+              {{ product.description }}
+            </div>
+          {% else %}
+            <div class="prose prose-sm max-w-none text-base leading-relaxed opacity-90" style="color: {{ block.settings.color }};">
+              <p>Experience true elegance with our premium {{ product.title | downcase }}. Meticulously crafted for everyday luxury and durability. A perfect addition to your lifestyle.</p>
+            </div>
+          {% endif %}
+
+        {% when 'bundle' %}
+          <div class="border rounded-xl p-4 sm:p-5" style="background-color: {{ block.settings.bg_color }}; border-color: {{ section.settings.border_color }};">
+            <h3 class="font-bold text-sm mb-4 uppercase tracking-wider text-center" style="color: {{ block.settings.heading_color }};">{{ block.settings.heading }}</h3>
+            <div class="flex flex-col gap-3">
+              <button class="border-2 rounded-lg py-3 px-4 font-bold text-sm w-full transition-colors flex justify-between items-center group bg-white" style="border-color: {{ block.settings.border_color }}; color: {{ block.settings.text_color }};">
+                <span>1 Item (Save 0%)</span>
+                <span>{{ product.price | money_without_currency }}Rs</span>
+              </button>
+              <button class="border rounded-lg py-3 px-4 font-bold text-sm w-full transition-colors flex justify-between items-center group bg-white hover:border-black" style="border-color: {{ block.settings.border_color }}; color: {{ block.settings.text_color }};">
+                <span style="color: {{ block.settings.highlight_color }};">2 Items (Save 10%)</span>
+                <span>{{ product.price | times: 1.8 | money_without_currency }}Rs</span>
+              </button>
+              <button class="border rounded-lg py-3 px-4 font-bold text-sm w-full transition-colors flex justify-between items-center group relative overflow-hidden bg-white hover:border-black" style="border-color: {{ block.settings.border_color }}; color: {{ block.settings.text_color }};">
+                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity -z-10" style="background-color: {{ block.settings.highlight_color }}1A;"></div>
+                <span style="color: {{ block.settings.highlight_color }};">3 Items (Save 15%) - BEST VALUE</span>
+                <span>{{ product.price | times: 2.55 | money_without_currency }}Rs</span>
+              </button>
+            </div>
+          </div>
+
+        {% when 'buy_buttons' %}
+          <form method="post" action="/cart/add" class="flex flex-col gap-4 mt-2">
+            <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+
+            {% if block.settings.show_quantity %}
+              <div class="flex gap-4">
+                <div class="border rounded-lg flex items-center w-32 bg-white" style="border-color: {{ section.settings.border_color }};">
+                  <button type="button" class="px-4 text-xl hover:bg-black/5 h-full rounded-l-lg" style="color: {{ section.settings.text_color }};">-</button>
+                  <input type="number" name="quantity" value="1" min="1" class="w-full text-center font-bold outline-none h-12 bg-transparent" style="color: {{ section.settings.text_color }};">
+                  <button type="button" class="px-4 text-xl hover:bg-black/5 h-full rounded-r-lg" style="color: {{ section.settings.text_color }};">+</button>
+                </div>
+                <button type="submit" class="flex-1 bg-white border-2 font-bold rounded-lg flex items-center justify-center gap-2 transition-all hover:bg-black hover:text-white h-12" style="border-color: {{ block.settings.btn_color }}; color: {{ block.settings.btn_color }};">
+                  <span class="material-icons text-[20px]">add_shopping_cart</span> Add to cart
+                </button>
+              </div>
+            {% endif %}
+
+            <button type="submit" class="w-full font-bold rounded-lg py-4 transition-transform hover:-translate-y-0.5 shadow-md hover:shadow-lg text-lg sm:text-xl uppercase tracking-wider h-14" style="background-color: {{ block.settings.btn_color }}; color: {{ block.settings.btn_text_color }};">
+              {{ block.settings.buy_text }}
+            </button>
+          </form>
+
+        {% when 'trust_badges' %}
+          <div class="grid grid-cols-2 gap-y-4 gap-x-2 text-xs sm:text-sm pt-6 border-t" style="border-color: {{ section.settings.border_color }};">
+            <div class="flex items-center gap-3 font-medium" style="color: {{ section.settings.text_color }};"><span class="material-icons text-[22px]" style="color: {{ block.settings.icon_color }};">local_shipping</span> <span>{{ block.settings.text1 }}</span></div>
+            <div class="flex items-center gap-3 font-medium" style="color: {{ section.settings.text_color }};"><span class="material-icons text-[22px]" style="color: {{ block.settings.icon_color }};">support_agent</span> <span>{{ block.settings.text2 }}</span></div>
+            <div class="flex items-center gap-3 font-medium" style="color: {{ section.settings.text_color }};"><span class="material-icons text-[22px]" style="color: {{ block.settings.icon_color }};">verified</span> <span>{{ block.settings.text3 }}</span></div>
+            <div class="flex items-center gap-3 font-medium" style="color: {{ section.settings.text_color }};"><span class="material-icons text-[22px]" style="color: {{ block.settings.icon_color }};">payments</span> <span>{{ block.settings.text4 }}</span></div>
+          </div>
+      {% endcase %}
+    {% endfor %}
+  </div>
+
+  <!-- Sticky Bottom Bar (Mobile Only) -->
+  {% if section.settings.enable_sticky_bar %}
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t p-3 flex items-center justify-between z-40 gap-3 shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.15)] animate-slide-up">
+      <div class="flex items-center gap-3 overflow-hidden flex-1">
+        <img src="{{ product.featured_image | img_url: '100x100' }}" class="w-12 h-12 object-cover rounded border border-gray-200 bg-gray-50" alt="{{ product.title | escape }}">
+        <div class="flex flex-col truncate">
+          <span class="text-sm font-bold truncate text-gray-900">{{ product.title }}</span>
+          <span class="text-sm font-bold text-[#d4af37]">Rs.{{ product.price | money_without_currency }}</span>
+        </div>
+      </div>
+      <button onclick="document.forms[0].submit()" class="bg-black text-white px-8 py-3.5 rounded-lg font-bold whitespace-nowrap hover:bg-gray-800 transition-colors shadow-sm tracking-wider">
+        BUY NOW
+      </button>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Product Main",
+  "settings": [
+    { "type": "checkbox", "id": "enable_sticky_bar", "label": "Enable Sticky Mobile Buy Bar", "default": true },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Global Text Color", "default": "#374151" },
+    { "type": "color", "id": "border_color", "label": "Global Border Color", "default": "#e5e7eb" },
+
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top Padding", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom Padding", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "Title & Price",
+      "limit": 1,
+      "settings": [
+        { "type": "color", "id": "color", "label": "Title Color", "default": "#111827" },
+        { "type": "color", "id": "price_color", "label": "Price Color", "default": "#111827" },
+        { "type": "color", "id": "sale_badge_bg", "label": "Sale Badge Background", "default": "#fef2f2" },
+        { "type": "color", "id": "sale_badge_text", "label": "Sale Badge Text", "default": "#dc2626" }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        { "type": "color", "id": "color", "label": "Text Color", "default": "#4b5563" }
+      ]
+    },
+    {
+      "type": "bundle",
+      "name": "Bundle Offers",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "BUNDLE & SAVE" },
+        { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#f9fafb" },
+        { "type": "color", "id": "heading_color", "label": "Heading Color", "default": "#111827" },
+        { "type": "color", "id": "text_color", "label": "Text Color", "default": "#374151" },
+        { "type": "color", "id": "border_color", "label": "Border Color", "default": "#e5e7eb" },
+        { "type": "color", "id": "highlight_color", "label": "Highlight Text Color", "default": "#dc2626" }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy Buttons",
+      "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_quantity", "label": "Show Quantity Selector", "default": true },
+        { "type": "text", "id": "buy_text", "label": "Buy Button Text", "default": "Buy It Now" },
+        { "type": "color", "id": "btn_color", "label": "Primary Button Color", "default": "#d4af37" },
+        { "type": "color", "id": "btn_text_color", "label": "Primary Button Text", "default": "#ffffff" }
+      ]
+    },
+    {
+      "type": "trust_badges",
+      "name": "Trust Badges",
+      "limit": 1,
+      "settings": [
+        { "type": "color", "id": "icon_color", "label": "Icon Color", "default": "#111827" },
+        { "type": "text", "id": "text1", "label": "Badge 1", "default": "3-4 Days Delivery" },
+        { "type": "text", "id": "text2", "label": "Badge 2", "default": "24/7 Support" },
+        { "type": "text", "id": "text3", "label": "Badge 3", "default": "Premium Quality" },
+        { "type": "text", "id": "text4", "label": "Badge 4", "default": "Cash On Delivery" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Main",
+      "blocks": [
+        { "type": "title" },
+        { "type": "description" },
+        { "type": "bundle" },
+        { "type": "buy_buttons" },
+        { "type": "trust_badges" }
+      ]
+    }
+  ]
+}
+{% endschema %}

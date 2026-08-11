@@ -1,0 +1,91 @@
+<div class="px-4 max-w-screen-xl mx-auto" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; background-color: {{ section.settings.bg_color }};">
+
+  <div class="mb-10 animate-slide-up" style="text-align: {{ section.settings.text_alignment }};">
+    <h2 class="font-serif font-bold tracking-wider mb-2 uppercase" style="color: {{ section.settings.heading_color }}; font-size: {{ section.settings.heading_size }}px;">{{ section.settings.title }}</h2>
+
+    <div class="flex text-yellow-400 mb-2 gap-1 {% if section.settings.text_alignment == 'center' %}justify-center{% elsif section.settings.text_alignment == 'right' %}justify-end{% else %}justify-start{% endif %}">
+      <span class="material-icons text-[24px]">star</span>
+      <span class="material-icons text-[24px]">star</span>
+      <span class="material-icons text-[24px]">star</span>
+      <span class="material-icons text-[24px]">star</span>
+      <span class="material-icons text-[24px]">star</span>
+    </div>
+    <p class="font-bold text-lg" style="color: {{ section.settings.text_color }};">{{ section.settings.average_rating }} / 5 Based on {{ section.blocks.size }} Reviews</p>
+  </div>
+
+  <div class="flex gap-6 overflow-x-auto pb-6 snap-x hide-scrollbar px-2">
+    {% for block in section.blocks %}
+      <div class="min-w-[300px] max-w-[350px] border rounded-xl p-6 snap-center shadow-sm hover:shadow-md transition-shadow flex-shrink-0 flex flex-col justify-between" style="background-color: {{ section.settings.card_bg_color }}; border-color: {{ section.settings.border_color }};">
+        <p class="text-sm leading-relaxed mb-6 italic" style="color: {{ section.settings.text_color }};">"{{ block.settings.review_text }}"</p>
+
+        <div class="flex justify-between items-end border-t pt-4" style="border-color: {{ section.settings.border_color }};">
+          <div>
+            <p class="font-bold text-sm" style="color: {{ section.settings.heading_color }};">{{ block.settings.author }}</p>
+            {% if block.settings.location != blank %}
+              <p class="text-xs flex items-center gap-1 mt-1" style="color: {{ section.settings.text_color }}; opacity: 0.8;"><span class="material-icons text-[14px]">location_on</span> {{ block.settings.location }}</p>
+            {% endif %}
+          </div>
+          <div class="flex text-yellow-400">
+            {% assign stars = block.settings.rating | times: 1 %}
+            {% for i in (1..5) %}
+              {% if i <= stars %}
+                <span class="material-icons text-[16px]">star</span>
+              {% else %}
+                <span class="material-icons text-[16px]">star_border</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    {% else %}
+       <div class="w-full text-center p-8 text-gray-500 italic">No reviews added yet.</div>
+    {% endfor %}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Product Reviews",
+  "settings": [
+    { "type": "header", "content": "Text Content" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "CUSTOMER REVIEWS" },
+    { "type": "range", "id": "heading_size", "min": 16, "max": 48, "step": 2, "unit": "px", "label": "Heading Size", "default": 24 },
+    { "type": "text", "id": "average_rating", "label": "Average Rating Text", "default": "4.9" },
+    { "type": "select", "id": "text_alignment", "label": "Alignment", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" } ], "default": "center" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#f9fafb" },
+    { "type": "color", "id": "card_bg_color", "label": "Card Background Color", "default": "#ffffff" },
+    { "type": "color", "id": "heading_color", "label": "Heading Color", "default": "#111827" },
+    { "type": "color", "id": "text_color", "label": "Text Color", "default": "#4b5563" },
+    { "type": "color", "id": "border_color", "label": "Border Color", "default": "#e5e7eb" },
+
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top Padding", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom Padding", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "review_text", "label": "Review Text", "default": "Absolutely love this product! The quality is amazing and delivery was super fast." },
+        { "type": "text", "id": "author", "label": "Author Name", "default": "Sarah M." },
+        { "type": "text", "id": "location", "label": "Location", "default": "Lahore" },
+        { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "label": "Star Rating", "default": 5 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Reviews",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review" },
+        { "type": "review" }
+      ]
+    }
+  ]
+}
+{% endschema %}
