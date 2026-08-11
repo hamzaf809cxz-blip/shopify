@@ -1,0 +1,116 @@
+<div class="max-w-4xl mx-auto px-4 py-16 animate-slide-up" style="background-color: {{ section.settings.bg_color }};">
+  <h1 class="text-3xl sm:text-4xl font-serif font-bold tracking-widest text-center uppercase mb-8" style="color: {{ section.settings.heading_color }};">{{ page.title | default: section.settings.heading }}</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+    <div class="p-8 rounded-xl border shadow-sm transition-all" style="background-color: {{ section.settings.card_bg_color }}; border-color: {{ section.settings.border_color }};">
+      <h2 class="text-xl font-bold tracking-tight mb-6 uppercase" style="color: {{ section.settings.heading_color }};">Get in Touch</h2>
+
+      <div class="flex flex-col gap-6">
+        {% if section.settings.phone != blank %}
+          <div class="flex items-start gap-4">
+            <div class="p-3 rounded-full shadow-sm border border-gray-100 bg-white" style="color: {{ section.settings.icon_color }};">
+              <span class="material-icons">phone</span>
+            </div>
+            <div>
+              <h3 class="font-bold mb-1" style="color: {{ section.settings.heading_color }};">Phone / WhatsApp</h3>
+              <p class="text-sm" style="color: {{ section.settings.text_color }};">{{ section.settings.phone }}</p>
+              <p class="text-xs mt-0.5" style="color: {{ section.settings.text_color }}; opacity: 0.8;">{{ section.settings.hours }}</p>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if section.settings.email != blank %}
+          <div class="flex items-start gap-4">
+            <div class="p-3 rounded-full shadow-sm border border-gray-100 bg-white" style="color: {{ section.settings.icon_color }};">
+              <span class="material-icons">email</span>
+            </div>
+            <div>
+              <h3 class="font-bold mb-1" style="color: {{ section.settings.heading_color }};">Email</h3>
+              <p class="text-sm" style="color: {{ section.settings.text_color }};">{{ section.settings.email }}</p>
+              <p class="text-xs mt-0.5" style="color: {{ section.settings.text_color }}; opacity: 0.8;">We aim to reply within 24 hours</p>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if section.settings.location != blank %}
+          <div class="flex items-start gap-4">
+            <div class="p-3 rounded-full shadow-sm border border-gray-100 bg-white" style="color: {{ section.settings.icon_color }};">
+              <span class="material-icons">location_on</span>
+            </div>
+            <div>
+              <h3 class="font-bold mb-1" style="color: {{ section.settings.heading_color }};">Store Location</h3>
+              <p class="text-sm" style="color: {{ section.settings.text_color }};">{{ section.settings.location }}</p>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="p-8 rounded-xl border shadow-sm" style="background-color: {{ section.settings.card_bg_color }}; border-color: {{ section.settings.border_color }};">
+      <h2 class="text-xl font-bold tracking-tight mb-6 uppercase" style="color: {{ section.settings.heading_color }};">Connect With Us</h2>
+      <p class="mb-8 leading-relaxed text-sm" style="color: {{ section.settings.text_color }};">{{ section.settings.social_text }}</p>
+
+      <div class="grid grid-cols-2 gap-4">
+        {% if section.settings.instagram != blank %}
+          <a href="{{ section.settings.instagram }}" target="_blank" class="flex flex-col items-center justify-center gap-2 p-4 rounded-lg bg-white border hover:-translate-y-1 transition-all shadow-sm" style="border-color: {{ section.settings.border_color }};">
+            <span class="material-icons text-[#e1306c] text-3xl">photo_camera</span>
+            <span class="font-semibold text-sm text-gray-800">Instagram</span>
+          </a>
+        {% endif %}
+
+        {% if section.settings.facebook != blank %}
+          <a href="{{ section.settings.facebook }}" target="_blank" class="flex flex-col items-center justify-center gap-2 p-4 rounded-lg bg-white border hover:-translate-y-1 transition-all shadow-sm" style="border-color: {{ section.settings.border_color }};">
+            <span class="material-icons text-[#1877f2] text-3xl">facebook</span>
+            <span class="font-semibold text-sm text-gray-800">Facebook</span>
+          </a>
+        {% endif %}
+
+        {% if section.settings.tiktok != blank %}
+          <a href="{{ section.settings.tiktok }}" target="_blank" class="flex flex-col items-center justify-center gap-2 p-4 rounded-lg bg-white border hover:-translate-y-1 transition-all shadow-sm" style="border-color: {{ section.settings.border_color }};">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" class="text-black"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.66-.41 3.32-1.2 4.74-1.22 2.18-3.41 3.65-5.89 3.92-2.48.27-4.99-.44-6.85-2.01-1.78-1.51-2.85-3.8-2.8-6.14.05-2.31 1.2-4.5 3.01-5.96 1.76-1.42 4.1-2 6.32-1.63v4.06c-1.39-.18-2.83.05-3.95.83-.98.68-1.67 1.76-1.79 2.92-.12 1.16.29 2.34 1.11 3.16.82.82 1.99 1.25 3.14 1.13 1.15-.12 2.19-.83 2.8-1.76.61-.93.93-2.07.93-3.22V.02z"/></svg>
+            <span class="font-semibold text-sm text-gray-800">TikTok</span>
+          </a>
+        {% endif %}
+
+        {% if section.settings.youtube != blank %}
+          <a href="{{ section.settings.youtube }}" target="_blank" class="flex flex-col items-center justify-center gap-2 p-4 rounded-lg bg-white border hover:-translate-y-1 transition-all shadow-sm" style="border-color: {{ section.settings.border_color }};">
+            <span class="material-icons text-[#ff0000] text-3xl">play_circle_filled</span>
+            <span class="font-semibold text-sm text-gray-800">YouTube</span>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="prose max-w-none" style="color: {{ section.settings.text_color }};">
+    {{ page.content }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact Page",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact Us" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#ffffff" },
+    { "type": "color", "id": "card_bg_color", "label": "Card Background Color", "default": "#f9fafb" },
+    { "type": "color", "id": "heading_color", "label": "Heading Color", "default": "#111827" },
+    { "type": "color", "id": "text_color", "label": "Text Color", "default": "#4b5563" },
+    { "type": "color", "id": "icon_color", "label": "Icon Color", "default": "#d4af37" },
+    { "type": "color", "id": "border_color", "label": "Border Color", "default": "#e5e7eb" },
+
+    { "type": "header", "content": "Contact Details" },
+    { "type": "text", "id": "phone", "label": "Phone Number", "default": "+92 300 0000000" },
+    { "type": "text", "id": "hours", "label": "Working Hours", "default": "Mon-Fri from 9am to 6pm" },
+    { "type": "text", "id": "email", "label": "Email Address", "default": "support@auraz.com" },
+    { "type": "textarea", "id": "location", "label": "Store Location", "default": "123 Fashion Street, Phase 5<br>Lahore, Pakistan" },
+
+    { "type": "header", "content": "Social Links" },
+    { "type": "textarea", "id": "social_text", "label": "Social Description", "default": "Follow us on our social media channels to stay updated on the latest arrivals, exclusive offers, and behind-the-scenes content." },
+    { "type": "url", "id": "instagram", "label": "Instagram Link" },
+    { "type": "url", "id": "facebook", "label": "Facebook Link" },
+    { "type": "url", "id": "tiktok", "label": "TikTok Link" },
+    { "type": "url", "id": "youtube", "label": "YouTube Link" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-contact",
+      "settings": {
+        "instagram": "https://instagram.com",
+        "facebook": "https://facebook.com",
+        "tiktok": "https://tiktok.com",
+        "youtube": "https://youtube.com"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

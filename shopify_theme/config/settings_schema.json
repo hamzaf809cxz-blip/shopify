@@ -11,6 +11,12 @@
     "name": "WhatsApp Settings",
     "settings": [
       {
+        "type": "checkbox",
+        "id": "enable_whatsapp",
+        "label": "Enable WhatsApp Floating Button",
+        "default": true
+      },
+      {
         "type": "text",
         "id": "whatsapp_number",
         "label": "WhatsApp Number (with country code, no +)",
@@ -21,6 +27,28 @@
         "id": "whatsapp_message",
         "label": "Default Message",
         "default": "Hello, I am interested in your products!"
+      },
+      {
+        "type": "color",
+        "id": "whatsapp_bg_color",
+        "label": "Button Background Color",
+        "default": "#25D366"
+      },
+      {
+        "type": "color",
+        "id": "whatsapp_icon_color",
+        "label": "Icon Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "select",
+        "id": "whatsapp_position",
+        "label": "Button Position",
+        "options": [
+          { "value": "right-6", "label": "Bottom Right" },
+          { "value": "left-6", "label": "Bottom Left" }
+        ],
+        "default": "right-6"
       }
     ]
   }
