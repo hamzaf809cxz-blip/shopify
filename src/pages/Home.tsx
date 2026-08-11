@@ -1,4 +1,4 @@
-import { collections, products } from '../data';
+import { collections, products, getHeroSettings, getStoreName } from '../data';
 import { Product } from '../types';
 import { useState } from 'react';
 
@@ -18,17 +18,20 @@ export default function Home({ onProductSelect, onSelectCategory, onAddToCart }:
       <div className="bg-[#61361c] relative w-full aspect-[16/10] overflow-hidden flex items-center">
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10" />
         <div className="relative z-20 px-6 py-8 text-white w-[75%]">
-          <h2 className="text-5xl font-oswald tracking-tight mb-2">SINCE 2020.</h2>
+          <h2 className="text-5xl font-oswald tracking-tight mb-2">{getHeroSettings().title}</h2>
           <div className="inline-block border border-white rounded-full px-4 py-1 text-[11px] mb-3 uppercase tracking-wide">
-            Online + Physical Presence
+            {getHeroSettings().subtitle}
           </div>
-          <p className="text-[9px] tracking-[0.2em] mb-6 uppercase text-white/90 font-medium">PREMIUM • TRENDY • RELIABLE</p>
+          <p className="text-[9px] tracking-[0.2em] mb-6 uppercase text-white/90 font-medium">{getHeroSettings().description}</p>
           <div className="bg-white text-[#8c4b18] rounded-full w-20 h-20 flex flex-col items-center justify-center font-oswald text-center shadow-lg">
-            <span className="text-3xl leading-none">30%</span>
-            <span className="text-[12px] leading-none mt-0.5">OFF</span>
+            <span className="text-3xl leading-none">{getHeroSettings().discountText}</span>
+            <span className="text-[12px] leading-none mt-0.5">{getHeroSettings().discountSubtext}</span>
           </div>
         </div>
-        <div className="absolute right-0 top-0 h-full w-2/3 bg-[url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80')] bg-cover bg-center mix-blend-overlay opacity-80" />
+        <div
+          className="absolute right-0 top-0 h-full w-2/3 bg-cover bg-center mix-blend-overlay opacity-80"
+          style={{ backgroundImage: `url('${getHeroSettings().bgImage}')` }}
+        />
       </div>
 
       {/* Shop By Collection */}
@@ -111,7 +114,7 @@ export default function Home({ onProductSelect, onSelectCategory, onAddToCart }:
 
       {/* Footer */}
       <footer className="py-8 text-center text-[12px] text-gray-500 mt-4 px-4 bg-white border-t border-gray-100">
-        <p className="mb-2 text-gray-600 font-medium">© 2026 AURAZ Store, Powered by Ecommetrix</p>
+        <p className="mb-2 text-gray-600 font-medium">© {new Date().getFullYear()} {getStoreName()}, Powered by Ecommetrix</p>
         <p className="space-x-4"><a href="#" className="hover:text-black transition-colors">Terms and Policies</a></p>
       </footer>
     </div>

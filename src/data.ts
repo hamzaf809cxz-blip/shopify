@@ -1,6 +1,6 @@
 import { Product, CustomerReview, InstagramStory } from './types';
 
-export const collections = [
+const defaultCollections = [
   {
     id: "earbuds",
     name: "EARBUDS & AIRPODS",
@@ -18,7 +18,7 @@ export const collections = [
   }
 ];
 
-export const products: Product[] = [
+const defaultProducts: Product[] = [
   {
     id: 1,
     name: "AIR-31 WIRELESS EARBUDS WITH FREE COVER",
@@ -160,7 +160,7 @@ export const products: Product[] = [
   }
 ];
 
-export const customerReviews: CustomerReview[] = [
+const defaultCustomerReviews: CustomerReview[] = [
   {
     id: 1,
     name: "Ayesha R.",
@@ -195,7 +195,7 @@ export const customerReviews: CustomerReview[] = [
   }
 ];
 
-export const instagramStories: InstagramStory[] = [
+const defaultInstagramStories: InstagramStory[] = [
   {
     id: 1,
     imageUrl: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80",
@@ -221,3 +221,23 @@ export const instagramStories: InstagramStory[] = [
     likes: "4.2k"
   }
 ];
+
+export const getStoreName = () => typeof window !== 'undefined' && window.SHOPIFY_DATA?.storeName ? window.SHOPIFY_DATA.storeName : "AURAZ Store";
+export const collections = typeof window !== 'undefined' && window.SHOPIFY_DATA?.collections ? window.SHOPIFY_DATA.collections : defaultCollections;
+export const products: Product[] = typeof window !== 'undefined' && window.SHOPIFY_DATA?.products ? window.SHOPIFY_DATA.products : defaultProducts;
+export const customerReviews: CustomerReview[] = typeof window !== 'undefined' && window.SHOPIFY_DATA?.customerReviews ? window.SHOPIFY_DATA.customerReviews : defaultCustomerReviews;
+export const instagramStories: InstagramStory[] = typeof window !== 'undefined' && window.SHOPIFY_DATA?.instagramStories ? window.SHOPIFY_DATA.instagramStories : defaultInstagramStories;
+
+export const getHeroSettings = () => {
+  if (typeof window !== 'undefined' && window.SHOPIFY_DATA?.heroSettings) {
+    return window.SHOPIFY_DATA.heroSettings;
+  }
+  return {
+    title: "SINCE 2020.",
+    subtitle: "Online + Physical Presence",
+    description: "PREMIUM • TRENDY • RELIABLE",
+    discountText: "30%",
+    discountSubtext: "OFF",
+    bgImage: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80"
+  };
+};

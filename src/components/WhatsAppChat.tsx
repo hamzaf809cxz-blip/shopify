@@ -5,9 +5,12 @@ interface WhatsAppChatProps {
   phoneNumber?: string;
 }
 
+import { getStoreName } from '../data';
+
 export default function WhatsAppChat({ phoneNumber = '923001234567' }: WhatsAppChatProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [customMessage, setCustomMessage] = useState('Hello AURAZ Support! I would like to inquire about your products and Cash On Delivery service.');
+  const storeName = getStoreName();
+  const [customMessage, setCustomMessage] = useState(`Hello ${storeName} Support! I would like to inquire about your products and Cash On Delivery service.`);
 
   const quickMessages = [
     'Hello! I want to place an order via Cash On Delivery.',
@@ -61,7 +64,7 @@ export default function WhatsAppChat({ phoneNumber = '923001234567' }: WhatsAppC
                 </div>
                 <div>
                   <div className="font-bold text-base leading-tight flex items-center gap-1">
-                    AURAZ Store <CheckCircle2 className="h-4 w-4 text-green-400 fill-current" />
+                    {storeName} <CheckCircle2 className="h-4 w-4 text-green-400 fill-current" />
                   </div>
                   <div className="text-[11px] text-green-100 opacity-90">Usually replies in a few minutes</div>
                 </div>
@@ -78,8 +81,8 @@ export default function WhatsAppChat({ phoneNumber = '923001234567' }: WhatsAppC
             <div className="bg-[#E5DDD5] p-4 space-y-3 max-h-[70vh] overflow-y-auto">
               {/* WhatsApp Chat Bubble Mockup */}
               <div className="bg-white p-3 rounded-lg rounded-tl-none shadow-sm text-xs text-gray-800 space-y-1 max-w-[90%] border border-gray-200">
-                <p className="font-semibold text-[#075E54]">AURAZ Support Team</p>
-                <p>Assalam-o-Alaikum! 👋 Welcome to AURAZ Store Pakistan.</p>
+                <p className="font-semibold text-[#075E54]">{storeName} Support Team</p>
+                <p>Assalam-o-Alaikum! 👋 Welcome to {storeName} Pakistan.</p>
                 <p className="text-gray-600 pt-1">Select a quick message below or enter your custom message to open WhatsApp directly!</p>
                 <span className="text-[9px] text-gray-400 block text-right pt-0.5">Just now</span>
               </div>
