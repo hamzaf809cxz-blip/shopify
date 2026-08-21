@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Theme settings",
+    "theme_name": "AURAZ",
+    "theme_version": "1.0.0",
+    "theme_author": "AURAZ Team",
+    "theme_documentation_url": "https://auraz.com/docs",
+    "theme_support_url": "https://auraz.com/support"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary Color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Secondary Color",
+        "default": "#ffffff"
+      }
+    ]
+  }
+]

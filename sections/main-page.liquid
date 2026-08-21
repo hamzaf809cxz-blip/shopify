@@ -1,0 +1,11 @@
+<div class="page-content" style="max-width: 800px; margin: 100px auto; padding: 20px;">
+  <h1 style="font-size: 3rem; margin-bottom: 30px;">{{ page.title | default: 'Page Title' }}</h1>
+  <div style="line-height: 1.8; color: #ccc;">
+    {{ page.content | default: '<p>Content goes here.</p>' }}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Page"
+}
+{% endschema %}

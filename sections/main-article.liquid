@@ -1,0 +1,14 @@
+<article class="article-page" style="max-width: 800px; margin: 100px auto; padding: 20px;">
+  <header style="text-align: center; margin-bottom: 50px;">
+    <h1 style="font-size: 3rem; margin-bottom: 20px;">{{ article.title }}</h1>
+    <p style="color: #888;">{{ article.published_at | time_tag: format: 'date' }}</p>
+  </header>
+  <div class="article-content" style="line-height: 1.8; color: #ccc; font-size: 1.1rem;">
+    {{ article.content }}
+  </div>
+</article>
+{% schema %}
+{
+  "name": "Article"
+}
+{% endschema %}

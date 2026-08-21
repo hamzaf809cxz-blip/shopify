@@ -1,0 +1,6 @@
+<div class="price">
+  {% if product.compare_at_price > product.price %}
+    <span style="text-decoration: line-through; color: #555; margin-right: 10px;">{{ product.compare_at_price | money }}</span>
+  {% endif %}
+  <span style="color: #aaa; font-weight: bold;">{{ product.price | money }}</span>
+</div>

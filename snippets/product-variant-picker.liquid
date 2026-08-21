@@ -1,0 +1,12 @@
+<div class="variant-picker" style="margin-bottom: 20px;">
+  {%- unless product.has_only_default_variant -%}
+    {%- for option in product.options_with_values -%}
+      <fieldset style="border: none; padding: 0; margin: 0 0 15px 0;">
+        <legend style="margin-bottom: 10px; font-weight: bold;">{{ option.name }}</legend>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          {% render 'product-variant-options', product: product, option: option, block: block %}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+  {%- endunless -%}
+</div>

@@ -1,0 +1,11 @@
+<div class="cart-footer" style="max-width: 800px; margin: 0 auto 100px; padding: 20px; text-align: right;">
+  <p style="font-size: 1.2rem; margin-bottom: 20px;">Subtotal: <span style="font-weight: bold;">{{ cart.total_price | money | default: '$0.00' }}</span></p>
+  <button style="padding: 15px 40px; background: white; color: black; border: none; border-radius: 4px; font-weight: bold; font-size: 1.1rem; cursor: pointer;">
+    Checkout
+  </button>
+</div>
+{% schema %}
+{
+  "name": "Cart Footer"
+}
+{% endschema %}

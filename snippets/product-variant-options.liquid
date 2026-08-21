@@ -1,0 +1,13 @@
+{%- for value in option.values -%}
+  <input type="radio" id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+         name="{{ option.name }}"
+         value="{{ value | escape }}"
+         form="{{ product_form_id }}"
+         {% if option.selected_value == value %}checked{% endif %}
+         style="display: none;">
+  <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+         style="padding: 10px 20px; border: 1px solid #333; border-radius: 4px; cursor: pointer; display: inline-block; transition: all 0.2s;"
+         onclick="this.previousElementSibling.checked = true; document.querySelectorAll('label[for^=\'{{ section.id }}-{{ option.position }}\']').forEach(l => { l.style.borderColor = '#333'; l.style.background = 'transparent'; }); this.style.borderColor = 'white'; this.style.background = 'rgba(255,255,255,0.1)';">
+    {{ value }}
+  </label>
+{%- endfor -%}

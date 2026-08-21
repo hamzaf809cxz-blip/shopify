@@ -1,0 +1,33 @@
+<div class="featured-collection" style="max-width: 1200px; margin: 100px auto; padding: 20px;">
+  <h2 style="text-align: center; margin-bottom: 50px; font-size: 2.5rem; animation: fadeUp 1s ease-out forwards; opacity: 0;">Featured Collection</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px;">
+    {% for product in collections[section.settings.collection].products limit: 4 %}
+      {% render 'card-product', product: product %}
+    {% else %}
+      {% for i in (1..4) %}
+        <div class="product-card" style="background: #111; padding: 20px; border-radius: 8px; text-align: center;">
+          <div style="aspect-ratio: 1; background: #222; margin-bottom: 20px; border-radius: 4px;"></div>
+          <h3 style="margin-bottom: 10px;">Featured Product</h3>
+          <p style="color: #888;">$199.00</p>
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

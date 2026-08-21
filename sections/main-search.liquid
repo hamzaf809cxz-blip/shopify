@@ -1,0 +1,27 @@
+<div class="search-page" style="max-width: 1200px; margin: 100px auto; padding: 20px;">
+  <h1 style="text-align: center; margin-bottom: 30px; font-size: 3rem;">Search Results</h1>
+  <form action="/search" method="get" role="search" style="max-width: 600px; margin: 0 auto 50px; display: flex;">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search..." style="flex: 1; padding: 15px; border: 1px solid #333; background: #111; color: white; border-radius: 4px 0 0 4px;">
+    <button type="submit" style="padding: 15px 30px; background: white; color: black; border: none; border-radius: 0 4px 4px 0; font-weight: bold; cursor: pointer;">Search</button>
+  </form>
+
+  {% if search.performed %}
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px;">
+      {% for item in search.results %}
+        {% if item.object_type == 'product' %}
+          {% render 'card-product', product: item %}
+        {% else %}
+          <div style="background: #111; padding: 20px; border-radius: 8px;">
+            <h3><a href="{{ item.url }}" style="color: white; text-decoration: none;">{{ item.title }}</a></h3>
+            <p style="color: #888;">{{ item.content | strip_html | truncatewords: 30 }}</p>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "Search Results"
+}
+{% endschema %}
