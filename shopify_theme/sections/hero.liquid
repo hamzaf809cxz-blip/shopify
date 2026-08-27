@@ -1,0 +1,265 @@
+{% comment %}
+  Hero Section with Vanilla JS implementations of ParticleWaves and HeroSpine
+{% endcomment %}
+
+<section class="relative pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden min-h-screen flex items-center">
+  <!-- iOS 27 Style Background Gradients & Particles -->
+  <div class="absolute inset-0 bg-gradient-to-br from-[#1a0505] via-[#0a0202] to-[#2a0808] z-0"></div>
+  <div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-red-600/10 blur-[120px] rounded-full mix-blend-screen pointer-events-none z-0"></div>
+  <div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-white/5 blur-[100px] rounded-full mix-blend-screen pointer-events-none z-0"></div>
+
+  <canvas id="particle-waves" class="absolute inset-0 w-full h-full pointer-events-auto z-0 opacity-80" style="touch-action: none;"></canvas>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pointer-events-none">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+      <div class="max-w-md pointer-events-auto opacity-0 translate-y-5 transition-all duration-700 ease-out" id="hero-content">
+        <h1 class="text-5xl lg:text-7xl font-serif font-bold leading-[1.1] tracking-tighter mb-6 text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+          {{ section.settings.title }}
+        </h1>
+        <p class="text-base text-zinc-300 mb-8 font-light leading-relaxed max-w-sm">
+          {{ section.settings.subtitle }}
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="{{ section.settings.btn_primary_link }}" class="bg-white text-zinc-950 px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-white transition-all flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+            {{ section.settings.btn_primary_text }}
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </a>
+          <a href="{{ section.settings.btn_secondary_link }}" class="bg-red-950/30 backdrop-blur-md border border-red-500/20 text-red-100 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-red-900/40 transition-colors flex items-center justify-center">
+            {{ section.settings.btn_secondary_text }}
+          </a>
+        </div>
+      </div>
+
+      <div class="relative flex items-center justify-center h-[500px] lg:h-[700px] pointer-events-none opacity-0 transition-opacity duration-1000 ease-in" id="hero-spine-container">
+        <!-- Central glowing core of the spine -->
+        <div class="absolute w-[2px] h-[150%] bg-gradient-to-b from-transparent via-white/10 to-transparent blur-[2px] transform -rotate-3"></div>
+        <div id="hero-spine-items" class="absolute inset-0"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Reveal animation
+    setTimeout(() => {
+      document.getElementById('hero-content').classList.remove('opacity-0', 'translate-y-5');
+      document.getElementById('hero-spine-container').classList.remove('opacity-0');
+    }, 100);
+
+    // Particle Waves Logic
+    const canvas = document.getElementById('particle-waves');
+    if (canvas) {
+      const ctx = canvas.getContext('2d', { alpha: true });
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      let particles = [];
+      let animationFrameId;
+
+      let mouse = { x: -1000, y: -1000, radius: 200 };
+
+      const handleMouseMove = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      };
+
+      const handleMouseLeave = () => {
+        mouse.x = -1000;
+        mouse.y = -1000;
+      };
+
+      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mouseleave', handleMouseLeave);
+
+      class Particle {
+        constructor(x, y) {
+          this.x = x;
+          this.y = y;
+          this.baseX = x;
+          this.baseY = y;
+          this.size = Math.random() * 2.5 + 0.5;
+          const colors = [
+            'rgba(255, 255, 255, 0.9)',
+            'rgba(255, 200, 200, 0.7)',
+            'rgba(255, 100, 100, 0.5)',
+            'rgba(255, 50, 50, 0.3)'
+          ];
+          this.color = colors[Math.floor(Math.random() * colors.length)];
+          this.angle = (x / width) * Math.PI * 4 + (Math.random() * Math.PI);
+          this.speed = 0.005 + Math.random() * 0.01;
+          this.amplitude = 30 + Math.random() * 50;
+        }
+
+        update(time) {
+          this.angle += this.speed;
+          const waveY = Math.sin(this.angle) * this.amplitude;
+          const waveX = Math.cos(this.angle * 0.5) * (this.amplitude * 0.5);
+
+          let targetX = this.baseX + waveX;
+          let targetY = this.baseY + waveY + Math.sin(time * 0.001 + this.baseX) * 20;
+
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < mouse.radius) {
+            const force = (mouse.radius - distance) / mouse.radius;
+            targetX -= (dx / distance) * force * mouse.radius * 0.5;
+            targetY -= (dy / distance) * force * mouse.radius * 0.5;
+          }
+
+          this.x += (targetX - this.x) * 0.05;
+          this.y += (targetY - this.y) * 0.05;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+          ctx.shadowBlur = 15;
+          ctx.shadowColor = this.color;
+        }
+      }
+
+      const init = () => {
+        particles = [];
+        const numParticles = window.innerWidth < 768 ? 200 : 400;
+        for (let i = 0; i < numParticles; i++) {
+          const x = Math.random() * width;
+          const y = (height / 2) + (Math.random() - 0.5) * (height * 0.8);
+          particles.push(new Particle(x, y));
+        }
+      };
+
+      const animate = (time) => {
+        ctx.clearRect(0, 0, width, height);
+        ctx.globalCompositeOperation = 'screen';
+        particles.forEach(p => {
+          p.update(time);
+          p.draw();
+        });
+        animationFrameId = requestAnimationFrame(animate);
+      };
+
+      init();
+      animate(0);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        init();
+      });
+    }
+
+    // Hero Spine Logic
+    const spineImages = [
+      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1434389678232-04ce6c40a583?q=80&w=400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1550614000-4b95f272ea63?q=80&w=400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?q=80&w=400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1588099768531-a72d4a198538?q=80&w=400&auto=format&fit=crop",
+    ];
+
+    const container = document.getElementById('hero-spine-items');
+    if (container) {
+      const items = spineImages.map((src, index) => {
+        const el = document.createElement('div');
+        el.className = 'absolute left-1/2 top-1/2 -ml-10 -mt-24 w-24 h-36 rounded-xl overflow-hidden border border-zinc-700/50 shadow-[0_0_30px_rgba(0,0,0,0.8)] bg-zinc-900';
+        el.style.transformOrigin = 'center center';
+        el.style.willChange = 'transform, opacity';
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.className = 'w-full h-full object-cover opacity-80 mix-blend-lighten';
+        el.appendChild(img);
+
+        container.appendChild(el);
+        return { el, index, total: spineImages.length };
+      });
+
+      const animateSpine = (time) => {
+        items.forEach(item => {
+          const t = time;
+          const speed = 0.06;
+          const height = 1200;
+          const spacing = height / item.total;
+
+          let y = -((t * speed + item.index * spacing) % height) + height / 2;
+
+          const frequency = 0.006;
+          const timeRotation = t * 0.0003;
+          const angle = y * frequency + timeRotation;
+
+          const radius = 120;
+          const x = Math.cos(angle) * radius;
+          const z = Math.sin(angle) * radius;
+
+          const scale = 1 + (z / (radius * 3));
+          const opacity = 0.2 + (z + radius) / (radius * 2.5);
+
+          const rotateZ = Math.cos(angle) * 10;
+          const rotateY = Math.sin(angle) * 20;
+
+          item.el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) scale(${scale}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
+          item.el.style.zIndex = Math.round(z + radius).toString();
+          item.el.style.opacity = Math.min(1, Math.max(0, opacity)).toString();
+        });
+        requestAnimationFrame(animateSpine);
+      };
+
+      requestAnimationFrame(animateSpine);
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Hero Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "ELEVATE YOUR ESSENTIALS."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Minimalist aesthetics combined with uncompromising quality. Designed for the modern individual who values both form and function."
+    },
+    {
+      "type": "text",
+      "id": "btn_primary_text",
+      "label": "Primary Button Text",
+      "default": "Explore"
+    },
+    {
+      "type": "url",
+      "id": "btn_primary_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "btn_secondary_text",
+      "label": "Secondary Button Text",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "btn_secondary_link",
+      "label": "Secondary Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Section"
+    }
+  ]
+}
+{% endschema %}

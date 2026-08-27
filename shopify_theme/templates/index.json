@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "features": {
+      "type": "features"
+    },
+    "featured-collection": {
+      "type": "featured-collection"
+    },
+    "sustainability": {
+      "type": "sustainability"
+    }
+  },
+  "order": [
+    "hero",
+    "features",
+    "featured-collection",
+    "sustainability"
+  ]
+}
