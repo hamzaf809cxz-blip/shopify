@@ -1,0 +1,50 @@
+<section class="py-24 bg-[#0a0202] min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h1 class="text-4xl md:text-5xl font-serif font-bold text-white mb-4">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <p class="text-zinc-400 max-w-2xl mx-auto">{{ collection.description }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      {%- paginate collection.products by 12 -%}
+        {%- for product in collection.products -%}
+          <div class="group cursor-pointer">
+            <a href="{{ product.url }}">
+              <div class="aspect-[4/5] bg-zinc-900 rounded-xl overflow-hidden mb-4 relative border border-zinc-800/50">
+                <img
+                  src="{{ product.featured_image | image_url: width: 800 }}"
+                  alt="{{ product.title }}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-70 group-hover:opacity-100"
+                />
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                  <button class="bg-white text-zinc-950 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
+                    View Product
+                  </button>
+                </div>
+              </div>
+              <div class="flex justify-between items-center px-1">
+                <h3 class="text-sm font-bold text-zinc-100">{{ product.title }}</h3>
+                <span class="text-xs text-zinc-400">{{ product.price | money }}</span>
+              </div>
+            </a>
+          </div>
+        {%- endfor -%}
+
+        {%- if paginate.pages > 1 -%}
+          <div class="col-span-full flex justify-center mt-12">
+            {{ paginate | default_pagination }}
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": []
+}
+{% endschema %}

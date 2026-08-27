@@ -1,0 +1,16 @@
+<section class="py-24 bg-[#0a0202] min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-4xl md:text-5xl font-serif font-bold text-white mb-8 text-center">{{ page.title }}</h1>
+
+    <div class="prose prose-invert prose-lg max-w-none text-zinc-300">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

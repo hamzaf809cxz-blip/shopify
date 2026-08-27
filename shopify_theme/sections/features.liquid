@@ -1,0 +1,86 @@
+<section class="py-20 bg-black relative border-t border-zinc-900 fade-in-section opacity-0 translate-y-5 transition-all duration-700 ease-out">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <h2 class="text-2xl md:text-3xl font-serif font-bold mb-3 text-white">{{ section.settings.title }}</h2>
+      <p class="text-zinc-400 text-sm">{{ section.settings.subtitle }}</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+      {%- for block in section.blocks -%}
+        <div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/50 hover:bg-zinc-800/60 transition-colors group">
+          <div class="transform group-hover:scale-110 transition-transform duration-300 origin-left text-white mb-4">
+            <i data-lucide="{{ block.settings.icon }}" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-sm font-bold mb-2 text-zinc-100">{{ block.settings.title }}</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">{{ block.settings.description }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('opacity-0', 'translate-y-5');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Features Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Engineered for Life"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Every detail of an Auraz piece is meticulously crafted."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Lucide Icon Name",
+          "default": "droplets",
+          "info": "See lucide.dev/icons for names"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Feature Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features Section"
+    }
+  ]
+}
+{% endschema %}

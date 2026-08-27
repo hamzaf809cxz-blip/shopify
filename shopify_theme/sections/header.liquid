@@ -1,0 +1,142 @@
+<nav class="fixed w-full z-50 bg-[#0a0202]/80 backdrop-blur-md border-b border-red-900/40 transform transition-transform duration-700 ease-out translate-y-0" id="auraz-navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      <div class="flex-shrink-0 flex items-center">
+        <a href="{{ routes.root_url }}" class="font-serif text-2xl font-bold tracking-tighter text-white">AURAZ</a>
+      </div>
+
+      <div class="hidden md:flex space-x-8 items-center">
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}" class="text-sm font-medium transition-colors {% if link.active %}text-white{% else %}text-red-200/70 hover:text-white{% endif %}">
+            {{ link.title }}
+          </a>
+        {%- endfor -%}
+
+        <a href="{{ routes.cart_url }}" class="relative text-red-200/70 hover:text-white transition-colors">
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          {% if cart.item_count > 0 %}
+            <span class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+              {{ cart.item_count }}
+            </span>
+          {% endif %}
+        </a>
+
+        <a href="{{ section.settings.shop_now_link }}" class="bg-red-600 text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-red-500 transition-colors shadow-[0_0_15px_rgba(220,38,38,0.3)]">
+          {{ section.settings.shop_now_text }}
+        </a>
+
+        {% if customer %}
+          <a href="{{ routes.account_logout_url }}" class="flex items-center gap-2 text-sm font-medium text-red-200/70 hover:text-white transition-colors">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            Logout
+          </a>
+        {% else %}
+          <a href="{{ routes.account_login_url }}" class="flex items-center gap-2 text-sm font-medium text-red-200/70 hover:text-white transition-colors">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            Login
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="md:hidden flex items-center gap-4">
+        <a href="{{ routes.cart_url }}" class="relative text-red-200/70 hover:text-white transition-colors">
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          {% if cart.item_count > 0 %}
+            <span class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+              {{ cart.item_count }}
+            </span>
+          {% endif %}
+        </a>
+        <button id="mobile-menu-btn" class="text-red-50 p-2">
+          <i data-lucide="menu" class="w-6 h-6 block" id="menu-icon-open"></i>
+          <i data-lucide="x" class="w-6 h-6 hidden" id="menu-icon-close"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="md:hidden bg-[#0a0202] border-b border-red-900/40 absolute w-full overflow-hidden transition-all duration-300 max-h-0 opacity-0">
+    <div class="px-4 pt-2 pb-6 space-y-4 shadow-2xl">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}" class="block px-3 py-2 text-base font-medium {% if link.active %}text-white{% else %}text-red-200/70 hover:text-white{% endif %}">
+          {{ link.title }}
+        </a>
+      {%- endfor -%}
+
+      <a href="{{ section.settings.shop_now_link }}" class="block w-full text-center mt-4 bg-red-600 text-white px-6 py-3 rounded-full text-base font-medium">
+        {{ section.settings.shop_now_text }}
+      </a>
+
+      {% if customer %}
+        <a href="{{ routes.account_logout_url }}" class="flex items-center justify-center gap-2 w-full mt-2 bg-zinc-900 text-white px-6 py-3 rounded-full text-base font-medium border border-red-900/40">
+          <i data-lucide="log-out" class="w-5 h-5"></i>
+          Logout
+        </a>
+      {% else %}
+        <a href="{{ routes.account_login_url }}" class="flex items-center justify-center gap-2 w-full mt-2 bg-zinc-900 text-white px-6 py-3 rounded-full text-base font-medium border border-red-900/40">
+          <i data-lucide="log-in" class="w-5 h-5"></i>
+          Login
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    let isMenuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('max-h-0', 'opacity-0');
+        mobileMenu.classList.add('max-h-[500px]', 'opacity-100');
+        iconOpen.classList.add('hidden');
+        iconOpen.classList.remove('block');
+        iconClose.classList.add('block');
+        iconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('max-h-0', 'opacity-0');
+        mobileMenu.classList.remove('max-h-[500px]', 'opacity-100');
+        iconOpen.classList.add('block');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        iconClose.classList.remove('block');
+      }
+    });
+
+    // Navbar entrance animation equivalent
+    setTimeout(() => {
+      document.getElementById('auraz-navbar').style.transform = 'translateY(0)';
+    }, 100);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "shop_now_text",
+      "label": "Shop Now Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "shop_now_link",
+      "label": "Shop Now Button Link"
+    }
+  ]
+}
+{% endschema %}

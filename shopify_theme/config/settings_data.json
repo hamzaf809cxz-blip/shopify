@@ -1,0 +1,9 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_primary": "#dc2626",
+      "color_background": "#0a0202"
+    }
+  }
+}

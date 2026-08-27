@@ -24,66 +24,16 @@
 
     {{ content_for_header }}
 
-    {%- style -%}
-      :root {
-        /* Auraz Brand Colors */
-        --color-background: #0a0202;
-        --color-surface: #1a0505;
-        --color-text: #fef2f2;
-        --color-text-dim: rgba(254, 242, 242, 0.7);
-        --color-primary: #dc2626;
-        --color-primary-hover: #ef4444;
-        --color-border: rgba(127, 29, 29, 0.4);
-        
-        /* Typography */
-        --font-body-family: system-ui, -apple-system, sans-serif;
-        --font-heading-family: Georgia, serif;
-      }
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
 
-      html {
-        box-sizing: border-box;
-        font-size: 16px;
-      }
-
-      *, *::before, *::after {
-        box-sizing: inherit;
-      }
-
-      body {
-        margin: 0;
-        background-color: var(--color-background);
-        color: var(--color-text);
-        font-family: var(--font-body-family);
-        -webkit-font-smoothing: antialiased;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-      }
-
-      main {
-        flex-grow: 1;
-      }
-
-      ::selection {
-        background-color: var(--color-primary);
-        color: #ffffff;
-      }
-
-      /* Basic Layout Classes for Shopify Sections */
-      .page-width {
-        max-width: 80rem; /* 1280px */
-        margin: 0 auto;
-        padding: 0 1rem;
-      }
-    {%- endstyle -%}
+    <script src="https://unpkg.com/lucide@latest"></script>
   </head>
 
-  <body>
+  <body class="min-h-screen bg-[#0a0202] text-red-50 font-sans selection:bg-red-600 selection:text-white flex flex-col">
     <!-- Shopify Announcment Bar & Header Sections -->
-    {% section 'announcement-bar' %}
     {% section 'header' %}
 
-    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+    <main id="MainContent" class="content-for-layout focus-none flex-grow" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
 
@@ -99,6 +49,8 @@
         cart_url: '{{ routes.cart_url }}',
         predictive_search_url: '{{ routes.predictive_search_url }}'
       };
+      // Initialize Lucide icons
+      lucide.createIcons();
     </script>
   </body>
 </html>
