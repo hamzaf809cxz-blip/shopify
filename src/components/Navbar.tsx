@@ -31,7 +31,9 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <div className="flex-shrink-0 flex items-center">
-            <Link to="/" className="font-serif text-2xl font-bold tracking-tighter text-white">AURAZ</Link>
+            <Link to="/" className="font-serif text-2xl font-bold tracking-tighter text-white">
+              {typeof window !== 'undefined' && window.SHOPIFY_DATA?.storeName ? window.SHOPIFY_DATA.storeName : "AURAZ"}
+            </Link>
           </div>
           
           <div className="hidden md:flex space-x-8 items-center">
