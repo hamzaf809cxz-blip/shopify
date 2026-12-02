@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "build:theme": "vite build && mkdir -p shopify_theme/assets && cp -r dist/assets/* shopify_theme/assets/ && cd shopify_theme && zip -r ../shopify_theme.zip . -x '*.DS_Store' && cd ..",
     "preview": "vite preview",
-    "clean": "rm -rf dist",
+    "clean": "rm -rf dist shopify_theme.zip shopify_theme/assets/*.js shopify_theme/assets/*.css",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
