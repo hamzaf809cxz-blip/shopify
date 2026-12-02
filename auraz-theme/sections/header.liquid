@@ -1,0 +1,17 @@
+<header class="header">
+  <div class="page-width">
+    <a href="{{ routes.root_url }}" class="header__logo">AURAZ</a>
+    <nav class="header__nav">
+      {%- for link in linklists.main-menu.links -%}
+        <a href="{{ link.url }}" class="header__nav-link">{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

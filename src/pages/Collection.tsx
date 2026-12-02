@@ -39,31 +39,78 @@ export default function Collection() {
   ];
 
   return (
-    <main className="pt-32 pb-24">
+    <main className="pt-32 pb-24 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           initial="hidden"
           animate="show"
           variants={staggerContainer}
-          className="mb-16"
+          className="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between border-b border-red-900/40 pb-12 gap-8"
         >
-          <motion.h1 variants={fadeUp} className="text-5xl md:text-6xl font-serif font-bold mb-6 text-white">
-            The Collection
-          </motion.h1>
-          <motion.p variants={fadeUp} className="text-xl text-red-200/70 max-w-2xl">
-            Discover our full range of premium apparel. Designed for performance, tailored for life.
-          </motion.p>
+          <div className="max-w-2xl">
+            <motion.h1 variants={fadeUp} className="text-5xl md:text-7xl font-serif font-bold mb-6 text-white tracking-tighter leading-none">
+              The Collection<span className="text-red-600">.</span>
+            </motion.h1>
+            <motion.p variants={fadeUp} className="text-lg md:text-xl text-red-200/60 font-light">
+              Discover our full range of premium apparel. Designed for performance, tailored for life.
+            </motion.p>
+          </div>
+
+          <motion.div variants={fadeUp} className="flex gap-4">
+            <select className="bg-transparent border border-red-900/40 text-red-100 rounded-full px-6 py-3 appearance-none focus:outline-none focus:border-red-500 cursor-pointer">
+              <option value="featured">Featured</option>
+              <option value="newest">New Arrivals</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </motion.div>
         </motion.div>
 
-        <motion.div 
-          initial="hidden"
-          animate="show"
-          variants={staggerContainer}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 gap-y-12"
-        >
-          {products.map((product) => (
-            <motion.div 
-              key={product.id}
+        <div className="flex flex-col lg:flex-row gap-12">
+          {/* Sticky Sidebar Filters */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="w-full lg:w-64 flex-shrink-0"
+          >
+            <div className="lg:sticky lg:top-32 space-y-10">
+              <div>
+                <h3 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Categories</h3>
+                <ul className="space-y-3">
+                  {['All', 'Outerwear', 'Tees', 'Bottoms', 'Accessories'].map((cat, i) => (
+                    <li key={cat}>
+                      <button className={`text-sm ${i === 0 ? 'text-red-500 font-medium' : 'text-red-200/50 hover:text-red-200'} transition-colors`}>
+                        {cat}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Size</h3>
+                <div className="flex flex-wrap gap-2">
+                  {['XS', 'S', 'M', 'L', 'XL'].map((s) => (
+                    <button key={s} className="w-10 h-10 rounded-full border border-red-900/40 flex items-center justify-center text-xs text-red-200/70 hover:border-red-500 hover:text-white transition-colors">
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Product Grid */}
+          <motion.div
+            initial="hidden"
+            animate="show"
+            variants={staggerContainer}
+            className="flex-1 grid md:grid-cols-2 lg:grid-cols-3 gap-8 gap-y-16"
+          >
+            {products.map((product) => (
+              <motion.div
+                key={product.id}
               variants={fadeUp}
               whileHover={{ y: -10 }}
               className="group cursor-pointer"
@@ -88,13 +135,17 @@ export default function Collection() {
                   </button>
                 </div>
               </div>
-              <div className="flex justify-between items-center px-2">
-                <h3 className="text-lg font-bold text-red-100">{product.name}</h3>
-                <span className="text-red-200/70">${product.price}</span>
+              <div className="flex flex-col px-2 mt-4">
+                <div className="flex justify-between items-start mb-1">
+                  <h3 className="text-lg font-bold text-red-100">{product.name}</h3>
+                  <span className="text-red-200 font-medium">${product.price}</span>
+                </div>
+                <p className="text-xs text-red-200/50">3 Colors Available</p>
               </div>
             </motion.div>
           ))}
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
 
       <AnimatePresence>

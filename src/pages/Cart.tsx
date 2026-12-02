@@ -10,26 +10,29 @@ export default function Cart() {
   return (
     <main className="pt-32 pb-24 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.h1 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-5xl font-serif font-bold mb-12 text-white"
+          className="flex items-baseline justify-between mb-12 border-b border-red-900/40 pb-6"
         >
-          Your Cart
-        </motion.h1>
+          <h1 className="text-5xl md:text-7xl font-serif font-bold text-white tracking-tighter">Your Cart<span className="text-red-600">.</span></h1>
+          <span className="text-red-200/70 text-lg">{cart.length} {cart.length === 1 ? 'Item' : 'Items'}</span>
+        </motion.div>
 
         {cart.length === 0 ? (
           <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-20 bg-[#1a0505] rounded-3xl border border-red-900/40"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="text-center py-32 bg-black/50 backdrop-blur-xl rounded-[2.5rem] border border-red-900/40 relative overflow-hidden"
           >
-            <p className="text-red-200/70 text-lg mb-6">Your cart is currently empty.</p>
+            <div className="absolute inset-0 bg-gradient-to-b from-red-900/10 to-transparent pointer-events-none" />
+            <h2 className="text-3xl font-serif font-bold text-white mb-4 relative z-10">It's a bit empty here</h2>
+            <p className="text-red-200/50 mb-10 max-w-md mx-auto relative z-10">Discover our latest collection of premium, minimalist apparel to elevate your wardrobe.</p>
             <Link 
               to="/collection" 
-              className="inline-flex items-center gap-2 bg-red-600 text-white px-8 py-3 rounded-full font-medium hover:bg-red-500 transition-colors"
+              className="inline-flex items-center gap-2 bg-white text-black px-10 py-4 rounded-full font-bold hover:bg-red-50 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.1)] relative z-10"
             >
-              Shop Collection
+              Explore Collection
               <ArrowRight size={18} />
             </Link>
           </motion.div>

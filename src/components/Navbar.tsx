@@ -12,7 +12,32 @@ export default function Navbar() {
   const { user } = useAuth();
   const { cartCount } = useCart();
 
+  const [scrolled, setScrolled] = useState(false);
+  const [prevScrollPos, setPrevScrollPos] = useState(0);
+  const [visible, setVisible] = useState(true);
+
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollPos = window.scrollY;
+
+      // Update background opacity
+      setScrolled(currentScrollPos > 50);
+
+      // Hide on scroll down, show on scroll up
+      if (currentScrollPos > prevScrollPos && currentScrollPos > 100) {
+        setVisible(false);
+      } else {
+        setVisible(true);
+      }
+
+      setPrevScrollPos(currentScrollPos);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [prevScrollPos]);
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -21,12 +46,26 @@ export default function Navbar() {
     { name: 'Contact', path: '/contact' }
   ];
 
+  const menuVariants = {
+    closed: { opacity: 0, x: '100%' },
+    open: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } }
+  };
+
+  const linkVariants = {
+    closed: { opacity: 0, y: 20 },
+    open: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: { delay: 0.1 + (i * 0.1), duration: 0.4, ease: [0.22, 1, 0.36, 1] }
+    })
+  };
+
   return (
     <motion.nav 
       initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed w-full z-50 bg-[#0a0202]/80 backdrop-blur-md border-b border-red-900/40"
+      animate={{ y: visible ? 0 : -100 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed w-full z-50 transition-colors duration-300 ${scrolled ? 'bg-[#0a0202]/85 backdrop-blur-xl border-b border-white/[0.05]' : 'bg-transparent border-transparent'}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
@@ -93,47 +132,53 @@ export default function Navbar() {
         </div>
       </div>
 
-      {isMenuOpen && (
-        <motion.div 
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          className="md:hidden bg-[#0a0202] border-b border-red-900/40 absolute w-full overflow-hidden"
-        >
-          <div className="px-4 pt-2 pb-6 space-y-4 shadow-2xl">
-            {navLinks.map(link => (
+      {/* Mobile Menu Overlay */}
+      <motion.div
+        variants={menuVariants}
+        initial="closed"
+        animate={isMenuOpen ? "open" : "closed"}
+        className="fixed inset-0 bg-[#0a0202]/95 backdrop-blur-2xl z-40 md:hidden flex flex-col justify-center items-center pointer-events-none data-[open=true]:pointer-events-auto"
+        data-open={isMenuOpen}
+        style={{ height: '100vh' }}
+      >
+        <div className="flex flex-col items-center justify-center space-y-8 w-full max-w-sm px-6">
+          {navLinks.map((link, i) => (
+            <motion.div custom={i} variants={linkVariants} key={link.name} className="overflow-hidden">
               <Link 
-                key={link.name} 
                 to={link.path} 
                 onClick={toggleMenu}
-                className={`block px-3 py-2 text-base font-medium ${location.pathname === link.path ? 'text-white' : 'text-red-200/70 hover:text-white'}`}
+                className={`block text-4xl font-serif font-bold tracking-tight ${location.pathname === link.path ? 'text-white' : 'text-zinc-600 hover:text-white transition-colors'}`}
               >
                 {link.name}
               </Link>
-            ))}
-            <Link to="/collection" onClick={toggleMenu} className="block w-full text-center mt-4 bg-red-600 text-white px-6 py-3 rounded-full text-base font-medium">
-              Shop Now
+            </motion.div>
+          ))}
+
+          <motion.div custom={4} variants={linkVariants} className="w-full pt-8 border-t border-white/10 flex flex-col gap-4">
+            <Link to="/collection" onClick={toggleMenu} className="flex justify-center items-center w-full bg-white text-black px-6 py-4 rounded-full text-lg font-bold">
+              Shop Collection
             </Link>
             
             {user ? (
               <button 
                 onClick={() => { logOut(); toggleMenu(); }}
-                className="flex items-center justify-center gap-2 w-full mt-2 bg-zinc-900 text-white px-6 py-3 rounded-full text-base font-medium border border-red-900/40"
+                className="flex items-center justify-center gap-2 w-full bg-transparent text-white px-6 py-4 rounded-full text-lg font-bold border border-white/20 hover:bg-white/5 transition-colors"
               >
-                <LogOut size={18} />
+                <LogOut size={20} />
                 Logout
               </button>
             ) : (
               <button 
                 onClick={() => { signInWithGoogle(); toggleMenu(); }}
-                className="flex items-center justify-center gap-2 w-full mt-2 bg-zinc-900 text-white px-6 py-3 rounded-full text-base font-medium border border-red-900/40"
+                className="flex items-center justify-center gap-2 w-full bg-transparent text-white px-6 py-4 rounded-full text-lg font-bold border border-white/20 hover:bg-white/5 transition-colors"
               >
-                <LogIn size={18} />
+                <LogIn size={20} />
                 Login
               </button>
             )}
-          </div>
-        </motion.div>
-      )}
+          </motion.div>
+        </div>
+      </motion.div>
     </motion.nav>
   );
 }
